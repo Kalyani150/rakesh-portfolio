@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
+import { LoaderStar } from "./LoaderStar.jsx";
 
 const NAV = [
   ["Home", "/"],
@@ -10,16 +11,10 @@ const NAV = [
   ["Contact", "/contact"],
 ];
 
-export function Cube() {
-  return (
-    <img className="az-cube az-loader-logo" src="/logo.png" alt="" aria-hidden="true" />
-  );
-}
-
 export function Loader() {
   return (
     <div className="az-loader" aria-hidden="true">
-      <Cube />
+      <LoaderStar />
     </div>
   );
 }

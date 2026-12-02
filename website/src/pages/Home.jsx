@@ -7,6 +7,8 @@ import Lenis from "lenis";
 import { listProjects } from "../services/projects";
 import { firebaseReady } from "../firebase";
 import { AzNav, Loader, PixelTitle } from "../components/AzChrome.jsx";
+import { playLoaderStar } from "../components/LoaderStar.jsx";
+import CraftOrb from "../components/CraftOrb.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,17 +88,14 @@ export default function Home() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // ---- loader: wireframe cube spins, colour shifts, panel lifts away; then the name assembles ----
+      // ---- loader: star draws itself, colour shifts, panel lifts away; then the name assembles ----
       gsap.set(".hero-tag p", { opacity: 0, y: 24 });
       gsap.set(".az-nav", { opacity: 0, y: -20 });
       gsap.set(".az-burger", { scale: 0 });
       gsap.set(".corr i", { opacity: 0 });
 
-      gsap
-        .timeline({ delay: 0.2 })
-        .fromTo(".az-cube", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "back.out(1.6)" })
+      playLoaderStar(gsap.timeline({ delay: 0.2 }))
         .to(".az-loader", { backgroundColor: "#b91b4c", duration: 1.2, ease: "none" }, 0.9)
-        .to(".az-cube", { scale: 0.2, opacity: 0, duration: 0.6, ease: "power3.in" }, 2.3)
         .to(".az-loader", { yPercent: -100, duration: 1, ease: "power4.inOut" }, 2.7)
         .to(".corr i", { opacity: 1, duration: 1.2, stagger: 0.15, ease: "power2.out" }, 3.0)
         .add(() => window.dispatchEvent(new Event("az:ready")), 3.1)
@@ -241,7 +240,7 @@ export default function Home() {
       // ---- round lime badge that follows the page (Airbag): appears after the hero, gone at the methodology ----
       gsap.set(".home-eye", { autoAlpha: 0, scale: 0.4 });
       ScrollTrigger.create({
-        trigger: ".services", start: "top 70%", endTrigger: ".process", end: "top 70%",
+        trigger: ".rise", start: "top 70%", endTrigger: ".process", end: "top 70%",
         onToggle: (self) => gsap.to(".home-eye", { autoAlpha: self.isActive ? 1 : 0, scale: self.isActive ? 1 : 0.4, duration: 0.5, ease: "back.out(1.7)" }),
       });
       gsap.to(".home-eye i", { scaleY: 0.45, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.18, transformOrigin: "50% 50%" });
@@ -331,6 +330,7 @@ export default function Home() {
           ))}
         </ul>
         <Link className="lime-btn svc-cta" to="/services">Discover what I can design for you</Link>
+        <CraftOrb projects={projects} />
       </section>
 
       {/* 6 · angled panel reveal */}

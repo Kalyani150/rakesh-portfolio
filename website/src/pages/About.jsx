@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import AzFooter from "../components/AzFooter.jsx";
+import FallingTags from "../components/FallingTags.jsx";
+import TileIcon from "../components/TileIcon.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,9 +11,9 @@ import { PROFILE, EXPERIENCE, SKILLS, PRINCIPLES } from "../content";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  [1, "+", "Years of experience"],
-  [10, "+", "Happy clients"],
-  [20, "+", "Projects delivered"],
+  [1, "+", "Years of experience", "experience"],
+  [10, "+", "Happy clients", "clients"],
+  [20, "+", "Projects delivered", "projects"],
 ];
 
 const reduceMotion =
@@ -62,6 +64,11 @@ export default function About() {
         },
       });
 
+      // the box grows to full screen as you scroll
+      const grow = { trigger: ".ab-hero", start: "top top", end: "bottom 30%", scrub: true };
+      gsap.to(".ab-hero", { paddingTop: 0, paddingLeft: 0, paddingRight: 0, paddingBottom: 0, ease: "none", scrollTrigger: { ...grow } });
+      gsap.to(".ab-card", { borderRadius: 0, ease: "none", scrollTrigger: { ...grow } });
+
       // hero drifts away on scroll
       gsap.to(".ab-hero-inner", {
         yPercent: -14, opacity: 0.1, ease: "none",
@@ -100,6 +107,8 @@ export default function About() {
         const ry = gsap.quickTo(el, "rotationY", { duration: 0.5, ease: "power3.out" });
         const move = (e) => {
           const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          el.style.setProperty("--my", `${e.clientY - r.top}px`);
           ry(((e.clientX - r.left) / r.width - 0.5) * 8);
           rx(-((e.clientY - r.top) / r.height - 0.5) * 8);
         };
@@ -152,30 +161,32 @@ export default function About() {
     <div ref={root} className={"home svcpage about" + (reduceMotion ? " reduce" : "")}>
       <AzNav current="/about" />
 
-      {/* hero: dark, big type, spinning badge */}
+      {/* hero: dark box with big type and spinning badge; it grows to full screen on scroll */}
       <section className="ab-hero">
-        <div className="ab-hero-inner">
-          <span className="eyebrow">About me</span>
-          <h1>
-            <span className="line"><span>Designing for</span></span>
-            <span className="line"><span>people, not</span></span>
-            <span className="line"><span>pixels.</span></span>
-          </h1>
-          <p className="lede">
-            I’m {PROFILE.name.split(" ")[0]}, a {PROFILE.role} based in Hyderabad, shaping useful,
-            simple and ergonomic digital products.
-          </p>
-        </div>
-        <div className="ab-badge" aria-hidden="true">
-          <svg className="ab-badge-ring" viewBox="0 0 200 200">
-            <defs>
-              <path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-            </defs>
-            <text>
-              <textPath href="#circ">UI/UX DESIGNER • HYDERABAD • OPEN TO WORK • </textPath>
-            </text>
-          </svg>
-          <span className="ab-badge-core">✦</span>
+        <div className="ab-card">
+          <div className="ab-hero-inner">
+            <span className="eyebrow">About me</span>
+            <h1>
+              <span className="line"><span>Designing for</span></span>
+              <span className="line"><span>people, not</span></span>
+              <span className="line"><span>pixels.</span></span>
+            </h1>
+            <p className="lede">
+              I’m {PROFILE.name.split(" ")[0]}, a {PROFILE.role} based in Hyderabad, shaping useful,
+              simple and ergonomic digital products.
+            </p>
+          </div>
+          <div className="ab-badge" aria-hidden="true">
+            <svg className="ab-badge-ring" viewBox="0 0 200 200">
+              <defs>
+                <path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+              </defs>
+              <text>
+                <textPath href="#circ">UI/UX DESIGNER • HYDERABAD • OPEN TO WORK • </textPath>
+              </text>
+            </svg>
+            <span className="ab-badge-core">✦</span>
+          </div>
         </div>
       </section>
 
@@ -192,8 +203,9 @@ export default function About() {
       {/* bento grid: stats + principles + location */}
       <section className="ab-bento-wrap">
         <div className="bento">
-          {STATS.map(([n, suffix, label], i) => (
+          {STATS.map(([n, suffix, label, icon], i) => (
             <div key={label} className={`tile tilt stat-tile s${i}`}>
+              <TileIcon name={icon} />
               <b>
                 <span className="stat-num" data-to={n}>{String(n).padStart(2, "0")}</span>
                 {suffix}
@@ -204,19 +216,25 @@ export default function About() {
 
           {PRINCIPLES.map(([t, d], i) => (
             <div key={t} className={`tile tilt pr-tile p${i}`}>
-              <span className="tile-n">0{i + 1}</span>
+              <div className="tile-top">
+                <TileIcon name={t.toLowerCase()} />
+                <span className="tile-n">0{i + 1}</span>
+              </div>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>
           ))}
 
           <div className="tile tilt loc-tile">
-            <span className="tile-n">Based in</span>
+            <span className="tile-n"><TileIcon name="location" /> Based in</span>
             <h3>Hyderabad,<br />India</h3>
             <p>Working with teams and clients anywhere.</p>
           </div>
         </div>
       </section>
+
+      {/* skills as draggable physics tags */}
+      <FallingTags tags={SKILLS} />
 
       {/* experience */}
       <section className="ab-exp">
