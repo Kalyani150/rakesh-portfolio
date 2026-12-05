@@ -1,12 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import AzFooter from "../components/AzFooter.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
+import FallingTags from "../components/FallingTags.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { listProjects } from "../services/projects";
-import { firebaseReady } from "../firebase";
 import { PROFILE, EXPERIENCE, SKILLS, PRINCIPLES, TOOLS, LEARNING, STORY } from "../content";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,8 +24,6 @@ const STEPS = [
   ["Developer handoff", "Explain layouts and interactions and support the build."],
 ];
 
-const CHIP_COLORS = ["crimson", "orange", "sky", "lime", "dark", "violet", "blue", "coral", "mint", "black", "pink"];
-
 // Whole numbers show as 10, 20; a number like 1.5 keeps its decimal.
 const statText = (v, target) => (Number.isInteger(target) ? String(Math.round(v)) : v.toFixed(1));
 
@@ -35,18 +32,6 @@ const reduceMotion =
 
 export default function About() {
   const root = useRef(null);
-  const [cases, setCases] = useState([]);
-
-  useEffect(() => {
-    if (!firebaseReady) return;
-    listProjects()
-      .then((rows) => setCases(rows.filter((p) => p.group === "case").slice(0, 3)))
-      .catch((err) => console.error(err));
-  }, []);
-
-  useEffect(() => {
-    if (cases.length) ScrollTrigger.refresh();
-  }, [cases]);
 
   useLayoutEffect(() => {
     if (reduceMotion) return;
@@ -198,11 +183,8 @@ export default function About() {
         </ol>
 
         <span className="ab2-label ab2-label-gap">Skills</span>
-        <div className="ab2-chips ab2-stagger">
-          {SKILLS.map((s, i) => (
-            <span key={s} className={"ab2-chip c-" + CHIP_COLORS[i % CHIP_COLORS.length]}>{s}</span>
-          ))}
-        </div>
+        <p className="ab2-hint">Grab a tag and throw it around.</p>
+        <FallingTags tags={SKILLS} />
       </section>
 
       {/* tools */}
@@ -253,29 +235,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* recent case studies */}
-      {cases.length > 0 && (
-        <section className="ab2-work">
-          <span className="ab2-label">Selected work</span>
-          <div className="ab2-work-head ab2-rise">
-            <h2 className="ab2-h2">Recent case studies</h2>
-            <Link to="/projects" className="ab2-more">All projects →</Link>
-          </div>
-          <div className="ab2-work-grid ab2-stagger">
-            {cases.map((p) => (
-              <Link key={p.id} to={`/project/${p.id}`} state={{ project: p }} className="ab2-case">
-                <span className="ab2-case-img">
-                  {p.imageUrl ? <img src={p.imageUrl} alt={p.title} loading="lazy" /> : <i>{p.title.charAt(0)}</i>}
-                </span>
-                <b>{p.title}</b>
-                {p.category && <small>{p.category}</small>}
-                <em>View case study →</em>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* call to action */}
       <section className="ab2-cta">

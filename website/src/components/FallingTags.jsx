@@ -150,7 +150,7 @@ export default function FallingTags({ tags }) {
   }, []);
 
   return (
-    <section className="ab-fall" aria-label="Skills">
+    <div className="ab-fall" role="group" aria-label="Skills">
       <div ref={stageRef} className="fall-stage">
         {tags.map((t, i) => {
           const bg = COLORS[i % COLORS.length];
@@ -161,6 +161,6 @@ export default function FallingTags({ tags }) {
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }

@@ -1975,20 +1975,6 @@ a.mw-card:hover .mw-name { opacity: 1; }
 .ab2-learn-card h2 { font-size: clamp(24px, 2.4vw, 36px); font-weight: 500; }
 .ab2-learn-card .ab2-chips { margin-top: 0; }
 
-/* recent case studies */
-.ab2 .ab2-work { background: #fff; }
-.ab2-work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
-.ab2-more { font-size: 13px; font-weight: 600; white-space: nowrap; }
-.ab2-work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
-.ab2-case { display: grid; gap: 6px; }
-.ab2-case-img { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 10px; border-radius: 12px; overflow: hidden; background: #3a0d12; }
-.ab2-case:nth-child(2) .ab2-case-img { background: #10154a; } .ab2-case:nth-child(3) .ab2-case-img { background: #1b1b1f; }
-.ab2-case-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s ease; }
-.ab2-case:hover .ab2-case-img img { scale: 1.04; }
-.ab2-case-img i { font-style: normal; font-size: 48px; font-weight: 600; color: rgba(255,255,255,.2); }
-.ab2-case b { font-size: 16px; font-weight: 600; }
-.ab2-case small { font-size: 12px; color: rgba(0,0,0,.55); text-transform: capitalize; }
-.ab2-case em { margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); }
 
 /* call to action */
 .ab2 .ab2-cta { background: #fff; padding-top: 0; }
@@ -2007,8 +1993,14 @@ a.mw-card:hover .mw-name { opacity: 1; }
 }
 @media (max-width: 760px) {
   .ab2-intro, .ab2-story-grid { grid-template-columns: 1fr; }
-  .ab2-stats, .ab2-principles, .ab2-work-grid { grid-template-columns: 1fr; }
+  .ab2-stats, .ab2-principles { grid-template-columns: 1fr; }
   .ab2-hero-card { flex-direction: column; align-items: flex-start; }
   .ab2-open { position: static; order: -1; justify-items: start; }
   .ab2-loc { flex-direction: column; align-items: flex-start; }
 }
+
+/* About › Skills: tags fall into this box and can be dragged and thrown (FallingTags) */
+.ab2-hint { margin-top: 10px !important; font-size: 13px; color: rgba(0,0,0,.5); }
+.ab2 .ab-fall { margin-top: 18px; padding: 0; background: none; }
+.ab2 .fall-stage { height: clamp(320px, 48vh, 460px); border-radius: 18px; background: var(--beige); border: 1px solid rgba(0,0,0,.06); }
+.ab2 .fall-stage.still { height: auto; }
