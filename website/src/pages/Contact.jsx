@@ -87,7 +87,7 @@ export default function Contact() {
             <span className="line"><span>Let’s talk</span></span>
             <span className="line"><span>about it.</span></span>
           </h1>
-          <p className="lede">New project, new challenge? Send a message and I’ll get back to you.</p>
+          <p className="lede">Hiring for a UI/UX role, or have a project in mind? Send a message and I’ll reply within a day.</p>
         </div>
       </section>
 
@@ -129,7 +129,7 @@ export default function Contact() {
             <input required type="email" maxLength={200} value={form.email} onChange={set("email")} autoComplete="email" />
           </label>
           <label className="cf-field">
-            <span>Project details</span>
+            <span>Message</span>
             <textarea required rows={5} maxLength={3000} value={form.message} onChange={set("message")} />
           </label>
           <button className="lime-btn cf-submit" type="submit" disabled={state === "sending"}>

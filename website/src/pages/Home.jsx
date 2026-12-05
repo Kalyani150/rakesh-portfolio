@@ -9,6 +9,7 @@ import { firebaseReady } from "../firebase";
 import { AzNav, Loader, PixelTitle } from "../components/AzChrome.jsx";
 import { playLoaderStar } from "../components/LoaderStar.jsx";
 import CraftOrb from "../components/CraftOrb.jsx";
+import HomeStory from "../components/HomeStory.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,33 +20,30 @@ const SERVICES = [
   "Web & landing page design",
   "SaaS & dashboard design",
   "Wireframes & user flows",
+  "Booking & e-commerce flows",
 ];
 
 const PHASES = [
-  ["01", "Research & analysis"],
-  ["02", "Information architecture"],
-  ["03", "Wireframes & flows"],
-  ["04", "High-fidelity UI"],
-  ["05", "Prototyping"],
+  ["01", "Brief & requirements"],
+  ["02", "Competitor review"],
+  ["03", "Information architecture"],
+  ["04", "User flows"],
+  ["05", "High-fidelity UI"],
   ["06", "Developer handoff"],
 ];
 
-// Floating tiles for the parallax field: position (% of field), width (vw), scroll speed.
-const FLOATS = [
-  { top: 4, left: 6, w: 17, speed: 0.55, rot: -4 },
-  { top: 9, left: 70, w: 20, speed: 0.9, rot: 3 },
-  { top: 18, left: 36, w: 13, speed: 0.4, rot: 2 },
-  { top: 22, left: 82, w: 12, speed: 1.15, rot: -3 },
-  { top: 27, left: 12, w: 15, speed: 0.8, rot: 4 },
-  { top: 34, left: 56, w: 18, speed: 0.6, rot: -2 },
-  { top: 40, left: 28, w: 11, speed: 1.2, rot: 5 },
-  { top: 44, left: 76, w: 14, speed: 0.45, rot: -5 },
-  { top: 50, left: 3, w: 12, speed: 1.0, rot: 2 },
-  { top: 55, left: 46, w: 16, speed: 0.7, rot: -3 },
-  { top: 60, left: 66, w: 10, speed: 1.3, rot: 4 },
-  { top: 64, left: 20, w: 14, speed: 0.5, rot: -2 },
+// "My work" collage: where each project screen sits (left/top/width in % of the box) and its tilt.
+const WORK_SLOTS = [
+  { left: 3, top: 5, w: 23, rot: -7 },
+  { left: 38, top: 0, w: 21, rot: 5 },
+  { left: 70, top: 3, w: 25, rot: 7 },
+  { left: 1, top: 38, w: 23, rot: 4 },
+  { left: 31, top: 25, w: 33, rot: -3, big: true },
+  { left: 72, top: 39, w: 19, rot: -6 },
+  { left: 5, top: 70, w: 22, rot: 6 },
+  { left: 36, top: 71, w: 23, rot: 2 },
+  { left: 68, top: 67, w: 25, rot: -5 },
 ];
-const FLOAT_LABELS = ["Dashboard", "Landing", "SaaS", "Wireframe", "Flow", "Mobile", "Tables", "Forms"];
 
 const reduceMotion =
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -189,33 +187,32 @@ export default function Home() {
       });
 
       // ---- 6. Angled paper panel rises from the bottom-right ----
-      gsap.set(".rise-panel", { xPercent: 38, yPercent: 105, rotation: 9, transformOrigin: "100% 100%" });
-      gsap
-        .timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: ".rise", start: "top top", end: "+=130%", pin: ".rise-stage", scrub: 0.6 },
-        })
-        .to(".rise-panel", { xPercent: 0, yPercent: 0, rotation: 0, duration: 1 }, 0)
-        .fromTo(".rise-copy", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, 0.6);
-
-      // ---- 7. Floating tiles at different speeds ----
-      gsap.utils.toArray(".float-item").forEach((el) => {
-        gsap.to(el, {
-          y: () => -parseFloat(el.dataset.speed) * window.innerHeight * 0.9,
-          ease: "none",
-          scrollTrigger: { trigger: ".float-field", start: "top bottom", end: "bottom top", scrub: true },
-        });
-      });
+      // it straightens while the section scrolls into view, and the heading fades in with it
       gsap.fromTo(
-        ".float-copy",
-        { opacity: 0, y: 40 },
+        ".rise-panel",
+        { xPercent: 22, yPercent: 4, rotation: 5, transformOrigin: "100% 100%" },
         {
-          opacity: 1,
-          y: 0,
-          ease: "none",
-          scrollTrigger: { trigger: ".float-field", start: "top 55%", end: "top top", scrub: true },
+          xPercent: 0, yPercent: 0, rotation: 0, ease: "none",
+          scrollTrigger: { trigger: ".rise", start: "top bottom", end: "top 35%", scrub: 0.6 },
         }
       );
+      gsap.fromTo(".rise-copy", { opacity: 0, y: 30 }, {
+        opacity: 1, y: 0, ease: "none",
+        scrollTrigger: { trigger: ".rise", start: "top 75%", end: "top 25%", scrub: 0.6 },
+      });
+
+      // ---- 7. My work: screens rise in one after another, then drift at slightly different speeds ----
+      gsap.from(".mw-card", {
+        y: 70, opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out",
+        scrollTrigger: { trigger: ".mw-grid", start: "top 80%", once: true },
+      });
+      gsap.utils.toArray(".mw-card").forEach((el, i) => {
+        gsap.to(el, {
+          yPercent: [-10, 6, -14, 8, -6, 12, -8, 4, -12][i % 9],
+          ease: "none",
+          scrollTrigger: { trigger: ".mw-grid", start: "top bottom", end: "bottom top", scrub: true },
+        });
+      });
 
       // ---- 8. Key phases: card slides up and turns black, then the six boxes light up one by one ----
       gsap.set(".process-card", { yPercent: 60 });
@@ -245,11 +242,6 @@ export default function Home() {
       });
       gsap.to(".home-eye i", { scaleY: 0.45, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.18, transformOrigin: "50% 50%" });
 
-      // ---- people section ----
-      gsap.from(".ppl-stat", {
-        y: 50, opacity: 0, stagger: 0.12, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: ".people", start: "top 65%" },
-      });
     }, root);
 
     return () => {
@@ -259,10 +251,8 @@ export default function Home() {
     };
   }, []);
 
-  const tileProject = (i) => {
-    const withImg = projects.filter((p) => p.imageUrl);
-    return withImg.length ? withImg[i % withImg.length] : null;
-  };
+  const withImg = projects.filter((p) => p.imageUrl);
+  const workProject = (i) => (withImg.length ? withImg[i % withImg.length] : null);
 
   return (
     <div ref={root} className={"home" + (reduceMotion ? " reduce" : "")}>
@@ -281,8 +271,8 @@ export default function Home() {
             <h1 className="sr-only">Rakesh Parvathneni</h1>
             <PixelTitle lines={["Rakesh", "Parvathneni"]} instant={reduceMotion} />
             <div className="hero-tag">
-              <p className="tag-1">UI/UX Designer</p>
-              <p className="tag-2">Meaningful websites, products and experiences.</p>
+              <p className="tag-1">UI/UX Designer · Websites, Dashboards &amp; Booking Flows</p>
+              <p className="tag-2">Open to full-time UI/UX roles in Hyderabad.</p>
             </div>
           </div>
 
@@ -329,7 +319,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <Link className="lime-btn svc-cta" to="/services">Discover what I can design for you</Link>
+        <Link className="lime-btn svc-cta" to="/projects">See my work</Link>
         <CraftOrb projects={projects} />
       </section>
 
@@ -342,45 +332,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* design principles */}
-      <section className="craft">
-        <Words as="h2" className="reveal craft-title">Simple, useful and intuitive experiences.</Words>
-        <Words as="p" className="reveal craft-p">
-          Design is at the heart of my work. I focus on understanding user needs and transforming complex ideas into clear, meaningful interfaces.
-        </Words>
-        <Words as="p" className="reveal craft-p">
-          I believe great experiences come from thoughtful decisions, continuous learning and attention to detail.
-        </Words>
-      </section>
-
-      {/* 7 · floating tiles */}
-      <section className="float-field">
-        {FLOATS.map((f, i) => {
-          const proj = tileProject(i);
-          const style = { top: `${f.top * 1.35}%`, left: `${f.left}%`, width: `${f.w}vw`, transform: `rotate(${f.rot}deg)` };
-          return proj ? (
-            <Link
-              key={i}
-              className="float-item has-proj"
-              data-speed={f.speed}
-              style={style}
-              to={`/project/${proj.id}`}
-              state={{ project: proj }}
-              aria-label={proj.title}
-            >
-              <img src={proj.imageUrl} alt={proj.title} loading="lazy" />
-              <span className="float-name">{proj.title}</span>
-            </Link>
-          ) : (
-            <div key={i} className="float-item" data-speed={f.speed} style={style}>
-              <span>{FLOAT_LABELS[i % FLOAT_LABELS.length]}</span>
-            </div>
-          );
-        })}
-        <div className="float-sticky">
-          <div className="float-copy">
-            <Link className="lime-btn" to="/projects">Works</Link>
+      {/* 7 · my work: collage of project screens */}
+      <section className="mywork">
+        <div className="mw-head">
+          <div>
+            <span className="mw-eyebrow">My work</span>
+            <Words as="h2" className="reveal mw-title">Simple, useful and intuitive experiences.</Words>
           </div>
+          <p className="mw-sub">Designs that help users get things done, whether it’s a website, a product or a dashboard.</p>
+        </div>
+        <div className="mw-grid">
+          <svg className="mw-spark l" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10l10 6M4 22h12M8 34l10-6" /></svg>
+          <svg className="mw-spark r" viewBox="0 0 40 40" aria-hidden="true"><path d="M32 10l-10 6M36 22H24M32 34l-10-6" /></svg>
+          {WORK_SLOTS.map((slot, i) => {
+            const proj = workProject(i);
+            const style = { left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.w}%`, "--rot": `${slot.rot}deg` };
+            const cls = "mw-card" + (slot.big ? " big" : "");
+            return proj ? (
+              <Link key={i} className={cls} style={style} to={`/project/${proj.id}`} state={{ project: proj }} aria-label={proj.title}>
+                <img src={proj.imageUrl} alt={proj.title} loading="lazy" />
+                <span className="mw-name">{proj.title}</span>
+              </Link>
+            ) : (
+              <div key={i} className={cls + " empty"} style={style} aria-hidden="true" />
+            );
+          })}
         </div>
       </section>
 
@@ -394,10 +370,10 @@ export default function Home() {
                 <div className="pm-row">
                   <div className="pm-text">
                     <p>
-                      Every project starts with understanding the problem, the users and the goals. Before designing, I explore the requirements and organise the experience.
+                      Every project starts with the brief: who it is for, what the business needs and what similar sites already do.
                     </p>
                     <p>
-                      I turn ideas into structured user flows, wireframes and high-fidelity interfaces, refining each detail through feedback and iteration.
+                      I organise the pages and user flows first, then design high-fidelity screens and work closely with developers until it is built.
                     </p>
                   </div>
                   <span className="side-label pm-label"><i /> My methodology</span>
@@ -422,17 +398,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* people, relations and trust */}
-      <section className="people">
-        <Words as="h2" className="reveal ppl-title">People, ideas and meaningful experiences.</Words>
-        <Words as="p" className="reveal ppl-text">
-          Every project brings a new opportunity to learn, explore and create something meaningful.
-        </Words>
-        <Words as="p" className="reveal ppl-text">
-          I enjoy collaborating with teams, understanding different perspectives and turning creative ideas into practical digital experiences.
-        </Words>
-        <Link className="lime-btn" to="/about">About me</Link>
-      </section>
+      <HomeStory projects={projects} />
       <AzFooter />
     </div>
   );
@@ -442,7 +408,7 @@ function PanelCopy() {
   return (
     <div className="panel-copy">
       <span className="panel-kicker">A UI/UX designer</span>
-      <h2>The digital experience you imagine? I design it with purpose and clarity.</h2>
+      <h2>I design websites, dashboards and booking flows that are clear and easy to use.</h2>
       <p>
         From the first idea, to the final interface, I focus on creating meaningful
         websites, products and experiences.
@@ -456,10 +422,9 @@ function AboutFace() {
     <div className="about-face">
       <span className="eyebrow">The ground I know</span>
       <h2 className="about-lead">
-        Since 2025, I’ve been exploring where creativity, technology and user experience meet;
-        designing digital interfaces, websites and SaaS products.
+        Since June 2025 I’ve been the only designer at KBK Business Solutions, taking 10+ websites
+        and 20+ landing pages from brief to developer handoff.
       </h2>
-      <p>That’s where I believe good design makes a difference.</p>
     </div>
   );
 }

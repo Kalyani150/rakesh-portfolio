@@ -6,7 +6,7 @@ import { LoaderStar } from "./LoaderStar.jsx";
 const NAV = [
   ["Home", "/"],
   ["About", "/about"],
-  ["Services", "/services"],
+  ["How I work", "/services"],
   ["Projects", "/projects"],
   ["Contact", "/contact"],
 ];

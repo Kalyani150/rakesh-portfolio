@@ -4,7 +4,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { db, firebaseReady } from "../firebase";
 import AzFooter from "../components/AzFooter.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
-import { FALLBACK_PROJECTS } from "../content";
+import { FALLBACK_PROJECTS, applyProjectFixes } from "../content";
 
 const splitParas = (t) => String(t || "").split(/\n+/).filter(Boolean);
 const paras = (b) => (b && Array.isArray(b.paragraphs) ? b.paragraphs.filter(Boolean) : []);
@@ -31,8 +31,9 @@ export default function Project() {
     getDoc(doc(db, "projects", id))
       .then((snap) => {
         if (!alive) return;
-        if (snap.exists()) {
-          setProject({ id: snap.id, ...snap.data() });
+        const [fixed] = snap.exists() ? applyProjectFixes([{ id: snap.id, ...snap.data() }]) : [];
+        if (fixed) {
+          setProject(fixed);
           setStatus("ready");
         } else {
           setProject(fallback || null);
@@ -78,16 +79,15 @@ export default function Project() {
               </dl>
             )}
             {project.imageUrl && <img className="pj-cover" src={project.imageUrl} alt={project.title} />}
-            <div className="pj-body">
-              <h2>About this project</h2>
-              {(splitParas(project.longDescription || project.details || project.description).length
-                ? splitParas(project.longDescription || project.details || project.description)
-                : ["More details coming soon."]
-              ).map((t, i) => <p key={i}>{t}</p>)}
-              {project.link && (
-                <a className="lime-btn" href={project.link} target="_blank" rel="noreferrer">Visit live project ↗</a>
-              )}
-            </div>
+            {(splitParas(project.longDescription || project.details || project.description).length > 0 || project.link) && (
+              <div className="pj-body">
+                <h2>About this project</h2>
+                {splitParas(project.longDescription || project.details || project.description).map((t, i) => <p key={i}>{t}</p>)}
+                {project.link && (
+                  <a className="lime-btn" href={project.link} target="_blank" rel="noreferrer">Visit live project ↗</a>
+                )}
+              </div>
+            )}
             {list(project.ecosystem).length > 0 && (
               <section className="pj-sec">
                 <h2>{project.experienceTitle || "The ecosystem"}</h2>

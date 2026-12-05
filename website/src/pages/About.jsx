@@ -1,271 +1,292 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import AzFooter from "../components/AzFooter.jsx";
-import FallingTags from "../components/FallingTags.jsx";
-import TileIcon from "../components/TileIcon.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { PROFILE, EXPERIENCE, SKILLS, PRINCIPLES } from "../content";
+import { listProjects } from "../services/projects";
+import { firebaseReady } from "../firebase";
+import { PROFILE, EXPERIENCE, SKILLS, PRINCIPLES, TOOLS, LEARNING, STORY } from "../content";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  [1, "+", "Years of experience", "experience"],
-  [10, "+", "Happy clients", "clients"],
-  [20, "+", "Projects delivered", "projects"],
+  [1.5, "", "Years of experience"],
+  [10, "+", "Websites designed"],
+  [20, "+", "Landing pages designed"],
 ];
+
+const STEPS = [
+  ["Brief", "Understand who it is for and what the business needs."],
+  ["Competitor review", "Study similar products to see what already works."],
+  ["User flows & structure", "Organise pages and map each key journey."],
+  ["High-fidelity UI", "Design clear, consistent screens with all states."],
+  ["Developer handoff", "Explain layouts and interactions and support the build."],
+];
+
+const CHIP_COLORS = ["crimson", "orange", "sky", "lime", "dark", "violet", "blue", "coral", "mint", "black", "pink"];
+
+// Whole numbers show as 10, 20; a number like 1.5 keeps its decimal.
+const statText = (v, target) => (Number.isInteger(target) ? String(Math.round(v)) : v.toFixed(1));
 
 const reduceMotion =
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function Words({ as: Tag = "p", className, children }) {
-  const words = String(children).split(" ");
-  return (
-    <Tag className={className}>
-      {words.map((w, i) => (
-        <span key={i} className="w">{w}{i < words.length - 1 ? " " : ""}</span>
-      ))}
-    </Tag>
-  );
-}
-
 export default function About() {
   const root = useRef(null);
+  const [cases, setCases] = useState([]);
+
+  useEffect(() => {
+    if (!firebaseReady) return;
+    listProjects()
+      .then((rows) => setCases(rows.filter((p) => p.group === "case").slice(0, 3)))
+      .catch((err) => console.error(err));
+  }, []);
+
+  useEffect(() => {
+    if (cases.length) ScrollTrigger.refresh();
+  }, [cases]);
 
   useLayoutEffect(() => {
     if (reduceMotion) return;
-
     const lenis = new Lenis({ lerp: 0.1 });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    const cleanups = [];
-
     const ctx = gsap.context(() => {
-      // hero intro
       gsap
         .timeline({ defaults: { ease: "power4.out" } })
-        .from(".ab-hero h1 .line > span", { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.1)
-        .from(".ab-hero .eyebrow, .ab-hero .lede", { y: 20, opacity: 0, duration: 0.9, stagger: 0.15 }, 0.6)
-        .from(".ab-badge", { scale: 0.4, rotation: -90, opacity: 0, duration: 1.2, ease: "back.out(1.6)" }, 0.5)
-        .from(".nav", { opacity: 0, y: -16, duration: 0.8 }, 0.8);
+        .from(".ab2-hero h1 .line > span", { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.1)
+        .from(".ab2-hero .ab2-eyebrow, .ab2-hero .ab2-lede", { y: 20, opacity: 0, duration: 0.9, stagger: 0.15 }, 0.6)
+        .from(".ab2-dot", { scale: 0, duration: 1, ease: "back.out(1.8)" }, 0.6);
 
-      // badge spins forever, and a bit faster while scrolling
-      const spin = gsap.to(".ab-badge-ring", { rotation: 360, ease: "none", duration: 18, repeat: -1, transformOrigin: "50% 50%" });
-      ScrollTrigger.create({
-        trigger: ".ab-hero",
-        start: "top top",
-        end: "bottom top",
-        onUpdate: (self) => {
-          spin.timeScale(1 + Math.min(Math.abs(self.getVelocity()) / 300, 6));
-        },
+      gsap.utils.toArray(".ab2-rise").forEach((el) => {
+        gsap.from(el, {
+          y: 50, opacity: 0, duration: 0.9, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
       });
-
-      // the box grows to full screen as you scroll
-      const grow = { trigger: ".ab-hero", start: "top top", end: "bottom 30%", scrub: true };
-      gsap.to(".ab-hero", { paddingTop: 0, paddingLeft: 0, paddingRight: 0, paddingBottom: 0, ease: "none", scrollTrigger: { ...grow } });
-      gsap.to(".ab-card", { borderRadius: 0, ease: "none", scrollTrigger: { ...grow } });
-
-      // hero drifts away on scroll
-      gsap.to(".ab-hero-inner", {
-        yPercent: -14, opacity: 0.1, ease: "none",
-        scrollTrigger: { trigger: ".ab-hero", start: "top top", end: "bottom top", scrub: true },
+      gsap.utils.toArray(".ab2-stagger").forEach((group) => {
+        gsap.from(group.children, {
+          y: 40, opacity: 0, stagger: 0.08, duration: 0.8, ease: "power3.out",
+          scrollTrigger: { trigger: group, start: "top 88%", once: true },
+        });
       });
-
-      // intro statement: dim -> bright words
-      gsap.fromTo(
-        ".ab-intro .w",
-        { opacity: 0.15, y: 12 },
-        {
-          opacity: 1, y: 0, stagger: 0.05, ease: "none",
-          scrollTrigger: { trigger: ".ab-intro", start: "top 75%", end: "bottom 55%", scrub: true },
-        }
-      );
-
-      // bento tiles rise in with a stagger
-      gsap.from(".bento > *", {
-        y: 70, opacity: 0, scale: 0.94, stagger: 0.1, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: ".bento", start: "top 80%" },
-      });
-
-      // count-ups
-      gsap.utils.toArray(".stat-num").forEach((el) => {
+      gsap.utils.toArray(".ab2-num").forEach((el) => {
+        const to = Number(el.dataset.to);
         const obj = { v: 0 };
         gsap.to(obj, {
-          v: Number(el.dataset.to), duration: 1.6, ease: "power2.out",
-          onUpdate: () => (el.textContent = String(Math.round(obj.v)).padStart(2, "0")),
+          v: to, duration: 1.6, ease: "power2.out",
+          onUpdate: () => (el.textContent = statText(obj.v, to)),
           scrollTrigger: { trigger: el, start: "top 92%", once: true },
         });
-      });
-
-      // 3D tilt on bento tiles that follow the cursor
-      gsap.utils.toArray(".tilt").forEach((el) => {
-        const rx = gsap.quickTo(el, "rotationX", { duration: 0.5, ease: "power3.out" });
-        const ry = gsap.quickTo(el, "rotationY", { duration: 0.5, ease: "power3.out" });
-        const move = (e) => {
-          const r = el.getBoundingClientRect();
-          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          el.style.setProperty("--my", `${e.clientY - r.top}px`);
-          ry(((e.clientX - r.left) / r.width - 0.5) * 8);
-          rx(-((e.clientY - r.top) / r.height - 0.5) * 8);
-        };
-        const leave = () => { rx(0); ry(0); };
-        el.addEventListener("pointermove", move);
-        el.addEventListener("pointerleave", leave);
-        cleanups.push(() => {
-          el.removeEventListener("pointermove", move);
-          el.removeEventListener("pointerleave", leave);
-        });
-      });
-
-      // experience card slides in from the side
-      gsap.from(".ab-exp-card", {
-        xPercent: 12, opacity: 0, duration: 1, ease: "power3.out",
-        scrollTrigger: { trigger: ".ab-exp", start: "top 75%" },
-      });
-      gsap.from(".ab-exp-head > *", {
-        y: 30, opacity: 0, stagger: 0.1, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: ".ab-exp", start: "top 80%" },
-      });
-
-      // two marquees running in opposite directions, both react to scroll velocity
-      const rowA = gsap.to(".mq-a", { xPercent: -50, ease: "none", duration: 36, repeat: -1 });
-      const rowB = gsap.fromTo(".mq-b", { xPercent: -50 }, { xPercent: 0, ease: "none", duration: 36, repeat: -1 });
-      ScrollTrigger.create({
-        trigger: ".ab-skills", start: "top bottom", end: "bottom top",
-        onUpdate: (self) => {
-          const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 5);
-          [rowA, rowB].forEach((l) => {
-            gsap.to(l, { timeScale: self.direction * boost, duration: 0.2, overwrite: true });
-            gsap.to(l, { timeScale: self.direction, delay: 0.25, duration: 0.8, overwrite: "auto" });
-          });
-        },
       });
     }, root);
 
     return () => {
-      cleanups.forEach((fn) => fn());
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
 
-  const rowA = [...SKILLS, ...SKILLS];
-  const rowB = [...SKILLS].reverse().concat([...SKILLS].reverse());
+  const first = PROFILE.name.split(" ")[0];
 
   return (
-    <div ref={root} className={"home svcpage about" + (reduceMotion ? " reduce" : "")}>
+    <div ref={root} className={"home about ab2" + (reduceMotion ? " reduce" : "")}>
       <AzNav current="/about" />
 
-      {/* hero: dark box with big type and spinning badge; it grows to full screen on scroll */}
-      <section className="ab-hero">
-        <div className="ab-card">
-          <div className="ab-hero-inner">
-            <span className="eyebrow">About me</span>
+      {/* hero */}
+      <section className="ab2-hero">
+        <div className="ab2-hero-card">
+          <div>
+            <span className="ab2-eyebrow">About me</span>
             <h1>
               <span className="line"><span>Designing for</span></span>
               <span className="line"><span>people, not</span></span>
-              <span className="line"><span>pixels.</span></span>
+              <span className="line"><span><em>pixels.</em></span></span>
             </h1>
-            <p className="lede">
-              I’m {PROFILE.name.split(" ")[0]}, a {PROFILE.role} based in Hyderabad, shaping useful,
-              simple and ergonomic digital products.
+            <p className="ab2-lede">
+              I’m {first}, a {PROFILE.role} in Hyderabad. I design websites, dashboards and booking
+              flows that are simple and easy to use.
             </p>
           </div>
-          <div className="ab-badge" aria-hidden="true">
-            <svg className="ab-badge-ring" viewBox="0 0 200 200">
-              <defs>
-                <path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-              </defs>
-              <text>
-                <textPath href="#circ">UI/UX DESIGNER • HYDERABAD • OPEN TO WORK • </textPath>
-              </text>
-            </svg>
-            <span className="ab-badge-core">✦</span>
+          <div className="ab2-open" aria-hidden="true">
+            <span className="ab2-dot" />
+            <small>Open to work</small>
           </div>
         </div>
       </section>
 
-      {/* intro statement */}
-      <section className="ab-intro">
-        <span className="side-label"><i /> Who I am</span>
-        <Words as="p" className="ab-intro-p">
-          I’m a UI/UX Designer at KBK Business Solutions, designing web interfaces, SaaS
-          dashboards and landing pages. I turn requirements into user flows and wireframes,
-          then into polished, production-ready UI.
-        </Words>
-      </section>
+      {/* who I am: intro, stats, principles, location */}
+      <section className="ab2-who">
+        <div className="ab2-intro ab2-rise">
+          <span className="ab2-label">Who I am</span>
+          <p>
+            I’m the only designer at KBK Business Solutions. Since June 2025 I’ve taken 10+ websites
+            and 20+ landing pages from client brief to developer handoff, along with admin
+            dashboards and booking flows.
+          </p>
+        </div>
 
-      {/* bento grid: stats + principles + location */}
-      <section className="ab-bento-wrap">
-        <div className="bento">
-          {STATS.map(([n, suffix, label, icon], i) => (
-            <div key={label} className={`tile tilt stat-tile s${i}`}>
-              <TileIcon name={icon} />
-              <b>
-                <span className="stat-num" data-to={n}>{String(n).padStart(2, "0")}</span>
-                {suffix}
-              </b>
-              <span>{label}</span>
+        <div className="ab2-stats ab2-stagger">
+          {STATS.map(([n, suffix, label], i) => (
+            <div key={label} className={"ab2-stat s" + i}>
+              <span className="ab2-sq" aria-hidden="true" />
+              <b><span className="ab2-num" data-to={n}>{statText(n, n)}</span>{suffix}</b>
+              <small>{label}</small>
             </div>
           ))}
+        </div>
 
-          {PRINCIPLES.map(([t, d], i) => (
-            <div key={t} className={`tile tilt pr-tile p${i}`}>
-              <div className="tile-top">
-                <TileIcon name={t.toLowerCase()} />
-                <span className="tile-n">0{i + 1}</span>
-              </div>
-              <h3>{t}</h3>
-              <p>{d}</p>
+        <div className="ab2-principles ab2-stagger">
+          {PRINCIPLES.map(([title, text], i) => (
+            <div key={title} className={"ab2-pr p" + i}>
+              <span className="ab2-pr-n">0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </div>
           ))}
+        </div>
 
-          <div className="tile tilt loc-tile">
-            <span className="tile-n"><TileIcon name="location" /> Based in</span>
+        <div className="ab2-loc ab2-rise">
+          <div>
+            <small>Based in</small>
             <h3>Hyderabad,<br />India</h3>
-            <p>Working with teams and clients anywhere.</p>
+          </div>
+          <p>Open to roles in Hyderabad or remote.</p>
+        </div>
+      </section>
+
+      {/* my story */}
+      <section className="ab2-story">
+        <span className="ab2-label">My story</span>
+        <div className="ab2-story-grid">
+          <div className="ab2-photo ab2-rise">
+            {STORY.photo ? <img src={STORY.photo} alt={PROFILE.name} /> : <span>{first}</span>}
+          </div>
+          <div className="ab2-story-copy ab2-rise">
+            <h2>From people to products</h2>
+            <p>
+              Before design, I studied commerce and HR and worked in customer-facing roles at
+              Muthoot Finance and Lalitha Jewellery Mart.
+            </p>
+            {STORY.reason && <p className="ab2-reason">{STORY.reason}</p>}
+            <p>
+              In 2024 I completed a diploma in UI/UX design, and since June 2025 I’ve been the only
+              designer at KBK Business Solutions. Today I’m open to full-time UI/UX designer roles.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* skills as draggable physics tags */}
-      <FallingTags tags={SKILLS} />
+      {/* how I work */}
+      <section className="ab2-how">
+        <span className="ab2-label">How I work</span>
+        <h2 className="ab2-h2 ab2-rise">From brief to build</h2>
+        <ol className="ab2-steps ab2-stagger">
+          {STEPS.map(([title, text], i) => (
+            <li key={title} className={"ab2-step st" + i}>
+              <span>0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
 
-      {/* experience */}
-      <section className="ab-exp">
-        <div className="ab-exp-head">
-          <span className="side-label dark"><i /> Experience</span>
-          <h2>Where I’ve<br />worked</h2>
+        <span className="ab2-label ab2-label-gap">Skills</span>
+        <div className="ab2-chips ab2-stagger">
+          {SKILLS.map((s, i) => (
+            <span key={s} className={"ab2-chip c-" + CHIP_COLORS[i % CHIP_COLORS.length]}>{s}</span>
+          ))}
         </div>
-        <div className="ab-exp-list">
-          {EXPERIENCE.map((e) => (
-            <article key={e.company} className="ab-exp-card">
-              <div className="ab-exp-top">
-                <span className="pill">{e.period}</span>
-                <span className="ab-exp-place">{e.place}</span>
+      </section>
+
+      {/* tools */}
+      <section className="ab2-tools">
+        <span className="ab2-label">Tools I use</span>
+        <h2 className="ab2-h2 ab2-rise">The tools behind my work</h2>
+        <div className="ab2-tool-grid ab2-stagger">
+          {TOOLS.map(([name, use, color]) => (
+            <div key={name} className="ab2-tool">
+              <span className="ab2-tool-badge" style={{ background: color }}>{name.charAt(0)}</span>
+              <b>{name}</b>
+              <small>{use}</small>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* experience & education */}
+      <section className="ab2-exp">
+        <div className="ab2-exp-head ab2-rise">
+          <span className="ab2-label">Experience</span>
+          <h2>Experience &amp;<br />education</h2>
+        </div>
+        <div className="ab2-exp-list ab2-stagger">
+          {EXPERIENCE.map((e, i) => (
+            <article key={e.company + e.period} className={"ab2-job" + (i === 0 ? " now" : "")}>
+              <div className="ab2-job-top">
+                <span className="ab2-pill">{e.period}</span>
+                <small>{e.place}</small>
               </div>
               <h3>{e.role}</h3>
-              <b className="ab-exp-co">{e.company}</b>
+              <b>{e.company}</b>
               <p>{e.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* skills: two opposite marquees */}
-      <section className="ab-skills" aria-label="Skills">
-        <span className="side-label"><i /> Skills</span>
-        <div className="mq-row"><div className="mq-track mq-a">
-          {rowA.map((s, i) => <span key={i} className="mq-skill">{s}<i>✦</i></span>)}
-        </div></div>
-        <div className="mq-row"><div className="mq-track mq-b">
-          {rowB.map((s, i) => <span key={i} className="mq-skill outline">{s}<i>✦</i></span>)}
-        </div></div>
+      {/* currently learning */}
+      <section className="ab2-learn">
+        <div className="ab2-learn-card ab2-rise">
+          <span className="ab2-label">Currently learning</span>
+          <h2>Always improving my process</h2>
+          <div className="ab2-chips">
+            {LEARNING.map((l, i) => (
+              <span key={l} className={"ab2-chip c-" + ["lime", "orange", "crimson"][i % 3]}>{l}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* recent case studies */}
+      {cases.length > 0 && (
+        <section className="ab2-work">
+          <span className="ab2-label">Selected work</span>
+          <div className="ab2-work-head ab2-rise">
+            <h2 className="ab2-h2">Recent case studies</h2>
+            <Link to="/projects" className="ab2-more">All projects →</Link>
+          </div>
+          <div className="ab2-work-grid ab2-stagger">
+            {cases.map((p) => (
+              <Link key={p.id} to={`/project/${p.id}`} state={{ project: p }} className="ab2-case">
+                <span className="ab2-case-img">
+                  {p.imageUrl ? <img src={p.imageUrl} alt={p.title} loading="lazy" /> : <i>{p.title.charAt(0)}</i>}
+                </span>
+                <b>{p.title}</b>
+                {p.category && <small>{p.category}</small>}
+                <em>View case study →</em>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* call to action */}
+      <section className="ab2-cta">
+        <div className="ab2-cta-card ab2-rise">
+          <h2>Open to full-time UI/UX roles.</h2>
+          <p>Hyderabad or remote. Let’s talk about how I can help your team.</p>
+          <div className="ab2-cta-btns">
+            {PROFILE.resume && <a className="lime-btn" href={PROFILE.resume} download>Download resume</a>}
+            <Link className="ab2-dark-btn" to="/contact">Contact me</Link>
+          </div>
+        </div>
       </section>
 
       <AzFooter />

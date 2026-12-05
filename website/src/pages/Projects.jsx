@@ -71,6 +71,10 @@ export default function Projects() {
   }, [status]);
 
   const list = status === "ready" ? projects : FALLBACK_PROJECTS;
+  const groups = [
+    ["Case studies", list.filter((p) => p.group === "case")],
+    ["More work", list.filter((p) => p.group !== "case")],
+  ].filter(([, rows]) => rows.length);
 
   return (
     <div ref={root} className="home pj-page pjs">
@@ -80,18 +84,19 @@ export default function Projects() {
         <h1>
           <span className="line"><span>Selected work</span></span>
         </h1>
-        <p className="lede">
-          {status === "ready" ? `${projects.length} project${projects.length === 1 ? "" : "s"}. ` : ""}
-          Hover a project to see its name, click it to read the story behind it.
-        </p>
+        <p className="lede">Selected case studies and client work.</p>
       </section>
       <section className="pjs-body">
         {status === "loading" && <p className="muted">Loading projects…</p>}
-        {status !== "loading" && (
-          <div className="grid pjs-grid">
-            {list.map((p) => <ProjectCard key={p.id} project={p} />)}
-          </div>
-        )}
+        {status !== "loading" &&
+          groups.map(([name, rows]) => (
+            <div key={name} className="pjs-group">
+              <h2 className="pjs-group-title">{name}</h2>
+              <div className="grid pjs-grid">
+                {rows.map((p) => <ProjectCard key={p.id} project={p} />)}
+              </div>
+            </div>
+          ))}
       </section>
       <AzFooter />
     </div>

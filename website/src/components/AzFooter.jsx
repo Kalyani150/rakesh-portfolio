@@ -12,7 +12,7 @@ const reduceMotion =
 const LINKS = [
   ["Home", "/"],
   ["About", "/about"],
-  ["Services", "/services"],
+  ["How I work", "/services"],
   ["Projects", "/projects"],
   ["Contact", "/contact"],
 ];
@@ -86,14 +86,9 @@ export default function AzFooter() {
         <div className="rf-social rf-anim">
           {SOCIALS.map(({ name, icon }) => {
             const href = PROFILE.socials.find((s) => s.label.toLowerCase() === name.toLowerCase())?.href;
+            if (!href) return null;
             return (
-              <a
-                key={name}
-                href={href || "#"}
-                aria-label={name}
-                title={name}
-                {...(href ? { target: "_blank", rel: "noreferrer" } : { onClick: (e) => e.preventDefault() })}
-              >
+              <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noreferrer">
                 {icon}
               </a>
             );

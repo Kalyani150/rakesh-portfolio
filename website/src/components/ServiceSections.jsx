@@ -114,41 +114,26 @@ const Icon = ({ name }) => (
 // ---------------- content ----------------
 const PROBLEMS = [
   { title: "Confusing navigation", text: "Sites and tools that have grown page by page, until people can’t tell where to go next.", Art: MapArt, artFirst: true },
-  { title: "Drop-offs in key journeys", text: "Sign-up, enquiry, search and checkout steps that ask too much or explain too little, so people leave before they finish.", Art: JourneyArt },
+  { title: "Drop-offs in key journeys", text: "Sign-up, enquiry, search and checkout steps that ask too much or explain too little, so people leave before they finish.", example: "Siddha Theertham: booking split into 5 clear steps.", Art: JourneyArt },
   { title: "Mismatched screens", text: "Buttons, forms and layouts that behave differently from page to page and slowly wear down trust.", Art: MismatchArt },
   { title: "Designs that don’t grow", text: "One-off screens that make every new feature slower to design and harder for developers to build.", Art: ScaleArt, artFirst: true },
 ];
 
 const CAPABILITIES = [
-  ["research", "User research", "I learn who the product is for, what they are trying to do and where the current experience gets in their way."],
+  ["research", "Competitor review", "I study similar products to see what works and what users already expect."],
   ["layers", "Information architecture", "I sort pages, content and features into a structure and navigation that feel predictable."],
   ["flow", "User flows", "I map the steps and decisions behind each important task before any screen is polished."],
   ["wire", "Wireframing", "I settle layout and hierarchy early, while changes are still quick to make."],
   ["brush", "UI design", "I turn the structure into clear, consistent screens with type, colour, components and states."],
-  ["play", "Prototyping", "I build clickable prototypes so you can try the key journeys before development starts."],
   ["screens", "Responsive design", "I design layouts that work comfortably on phones, tablets and desktops."],
   ["system", "Design systems", "I set up reusable components and rules that keep the product consistent as it grows."],
   ["code", "Developer handoff", "I prepare specs and assets and stay close while developers build the design."],
 ];
 
-// Estimates to confirm: edit these to match how long your projects really take.
-const TIMELINES = [
-  ["research", "UX review & focused research", "1–2", "weeks"],
-  ["brush", "Landing page design", "1–2", "weeks"],
-  ["screens", "Business website UI/UX", "3–5", "weeks"],
-  ["system", "Dashboard or SaaS product", "6–10", "weeks"],
-];
-
-const CLIENTS = [
-  ["rocket", "New products", "Shape the first version: the key journeys, the screens and a prototype you can show before development starts."],
-  ["grow", "Growing businesses", "Rework a website or tool so it explains itself, works on every screen and is ready for what you add next."],
-  ["team", "Product & dev teams", "Bring flows, components and handoff-ready screens to a team that needs design support while building."],
-];
-
 const WHY = [
-  ["star", "1+", "years of experience"],
-  ["users", "10+", "happy clients"],
-  ["layers", "20+", "projects delivered"],
+  ["star", "1.5", "years of experience"],
+  ["users", "10+", "websites designed"],
+  ["layers", "20+", "landing pages designed"],
 ];
 
 // ---------------- sections ----------------
@@ -158,7 +143,11 @@ function SelectedWork() {
 
   useEffect(() => {
     let live = true;
-    const use = (rows) => live && setProjects((rows.length ? rows : FALLBACK_PROJECTS).slice(0, 4));
+    const use = (rows) => {
+      if (!live) return;
+      const cases = rows.filter((p) => p.group === "case");
+      setProjects((cases.length ? cases : rows.length ? rows : FALLBACK_PROJECTS).slice(0, 4));
+    };
     if (!firebaseReady) use([]);
     else listProjects().then(use).catch((err) => { console.error(err); use([]); });
     return () => { live = false; };
@@ -221,17 +210,17 @@ export function ServicesTop() {
         <div className="az-hero-card">
           <div className="az-hero-card-in">
             <h1>
-              <span className="line"><span>UX Research &amp; UI Design</span></span>
+              <span className="line"><span>UI/UX Design</span></span>
             </h1>
             <div className="az-hero-sub">
               <div>
                 <p>
-                  Research, interface design, prototypes and developer handoff for websites, SaaS
-                  products and dashboards. One designer, from problem to launch.
+                  For websites, dashboards and booking flows. One designer, from brief to developer
+                  handoff.
                 </p>
                 <Link className="sx-btn" to="/contact">Get in touch</Link>
               </div>
-              <span className="az-label"><i />What I do</span>
+              <span className="az-label"><i />How I work</span>
             </div>
           </div>
           <span className="az-card-eye" aria-hidden="true">
@@ -246,11 +235,12 @@ export function ServicesTop() {
       <section className="sx-solve sx-wrap">
         <h2 className="sx-rise">What I help solve</h2>
         <div className="sx-bento">
-          {PROBLEMS.map(({ title, text, Art, artFirst }) => (
+          {PROBLEMS.map(({ title, text, example, Art, artFirst }) => (
             <article key={title} className={"sx-card sx-rise" + (artFirst ? " art-first" : "")}>
               <div className="sx-copy">
                 <h3>{title}</h3>
                 <p>{text}</p>
+                {example && <p className="sx-eg">{example}</p>}
               </div>
               <div className="sx-art" aria-hidden="true"><Art /></div>
             </article>
@@ -279,32 +269,6 @@ export function ServicesTop() {
 export function ServicesBottom() {
   return (
     <>
-      <section className="sx-times sx-wrap">
-        <h2 className="sx-rise">Typical UX/UI timelines</h2>
-        <div className="sx-times-grid">
-          {TIMELINES.map(([icon, title, span, unit]) => (
-            <article key={title} className="sx-time sx-rise">
-              <Icon name={icon} />
-              <h3>{title}</h3>
-              <b>{span}</b>
-              <small>{unit}</small>
-            </article>
-          ))}
-        </div>
-        <p className="sx-note sx-rise">Timelines depend on how complex the product is, how much research it needs and how quickly feedback comes in.</p>
-      </section>
-
-      <section className="sx-who sx-wrap">
-        <h2 className="sx-rise">Who I work with</h2>
-        {CLIENTS.map(([icon, title, text]) => (
-          <article key={title} className="sx-row sx-rise">
-            <Icon name={icon} />
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </article>
-        ))}
-      </section>
-
       <section className="sx-why sx-wrap">
         <h2 className="sx-rise">Why work with me</h2>
         <div className="sx-row sx-rise">
@@ -325,11 +289,11 @@ export function ServicesBottom() {
           ))}
           <article className="sx-fact half sx-rise">
             <Icon name="flow" />
-            <p>One designer from research to developer handoff</p>
+            <p>One designer from brief to developer handoff</p>
           </article>
           <article className="sx-fact half sx-rise">
             <Icon name="pin" />
-            <p>Based in Hyderabad, working with teams anywhere</p>
+            <p>Based in Hyderabad, open to remote roles</p>
           </article>
         </div>
       </section>
@@ -337,9 +301,9 @@ export function ServicesBottom() {
       <section className="sx-outro">
         <span className="sx-peaks" aria-hidden="true"><i /><i /><i /><i /></span>
         <div className="sx-rise">
-          <h2>Let’s make it easier to use</h2>
-          <p>Tell me where your product is today, what you want to achieve and what is getting in the way.</p>
-          <Link className="sx-btn" to="/contact">Get in touch</Link>
+          <h2>Looking for a UI/UX designer?</h2>
+          <p>I am open to full-time roles.</p>
+          <Link className="sx-btn" to="/contact">Contact me</Link>
         </div>
       </section>
     </>

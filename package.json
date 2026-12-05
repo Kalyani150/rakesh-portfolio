@@ -6,6 +6,7 @@
     "admin"
   ],
   "scripts": {
+    "dev": "npm run dev -w website",
     "dev:website": "npm run dev -w website",
     "dev:admin": "npm run dev -w admin",
     "build": "npm run build --workspaces",

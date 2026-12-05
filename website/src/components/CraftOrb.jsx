@@ -217,7 +217,6 @@ export default function CraftOrb({ projects }) {
 
   return (
     <div ref={box} className="orb">
-      <div className="orb-arch" aria-hidden="true" />
 
       <svg className="orb-layer" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <path className="orb-orbit" d={orbit("far")} transform={turn} />
