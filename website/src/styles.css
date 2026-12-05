@@ -1917,7 +1917,7 @@ a.mw-card:hover .mw-name { opacity: 1; }
 /* my story */
 .ab2 .ab2-story { background: #fff; }
 .ab2-story-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 5vw; align-items: center; margin-top: 28px; }
-.ab2-photo { aspect-ratio: 4 / 5; max-height: 560px; border-radius: 18px; overflow: hidden; background: var(--lime); display: grid; place-items: center; }
+.ab2-photo { aspect-ratio: 5 / 4; max-height: 380px; border-radius: 18px; overflow: hidden; background: var(--lime); display: grid; place-items: center; }
 .ab2-photo img { width: 100%; height: 100%; object-fit: cover; }
 .ab2-photo span { font-size: clamp(40px, 6vw, 90px); font-weight: 600; letter-spacing: -.03em; color: rgba(0,0,0,.18); }
 .ab2-story-copy { display: grid; gap: 18px; }
