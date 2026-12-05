@@ -2004,3 +2004,9 @@ a.mw-card:hover .mw-name { opacity: 1; }
 .ab2 .ab-fall { margin-top: 18px; padding: 0; background: none; }
 .ab2 .fall-stage { height: clamp(320px, 48vh, 460px); border-radius: 18px; background: var(--beige); border: 1px solid rgba(0,0,0,.06); }
 .ab2 .fall-stage.still { height: auto; }
+
+/* About › Who I am: narrower, taller cards */
+.ab2 .ab2-who > * { width: 100%; max-width: 1080px; margin-left: auto; margin-right: auto; }
+.ab2-stat { min-height: clamp(220px, 19vw, 290px); }
+.ab2-pr { min-height: clamp(200px, 17vw, 250px); }
+.ab2-loc { min-height: 130px; }
