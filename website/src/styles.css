@@ -1795,13 +1795,7 @@ a.float-item:hover .float-name { opacity: 1; }
 
 /* call to action */
 .hs-cta { background: #0d0d0f; color: #fff; display: grid; grid-template-columns: 1.1fr .9fr; gap: 4vw; align-items: center; }
-/* image side of the call to action: the hero's crimson background and 3D corridor, running to the section edges */
-.hs-cta-art { --pad: clamp(80px, 14vh, 150px); position: relative; align-self: stretch; margin: calc(-1 * var(--pad)) -8vw calc(-1 * var(--pad)) 0; padding: var(--pad) 8vw var(--pad) 4vw; display: grid; place-items: center; background: #b91b4c; overflow: hidden; }
-.hs-cta-art > i { position: absolute; inset: 0; display: block; }
-.hs-cta-art .corr-ceil { clip-path: polygon(8% 0, 100% 0, 100% 22%, 60% 36%); }
-.hs-cta-art .corr-floor { clip-path: polygon(16% 100%, 100% 100%, 100% 72%, 60% 62%); }
-.hs-cta-art .corr-wall { clip-path: polygon(60% 36%, 100% 22%, 100% 72%, 60% 62%); }
-.hs-cta-art .hs-laptop { z-index: 1; }
+.hs-arc { position: absolute; right: -14vw; top: -30%; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle at 40% 60%, #ff6620 0%, #e0306b 35%, #6a1b4c 60%, transparent 70%); opacity: .85; pointer-events: none; }
 .hs-cta-copy { position: relative; }
 .hs-cta-copy p { margin-top: 22px; max-width: 26em; color: rgba(255,255,255,.75); font-size: clamp(15px, 1.2vw, 18px); }
 .hs-cta-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
@@ -1819,7 +1813,6 @@ a.float-item:hover .float-name { opacity: 1; }
   .hs-years { grid-template-columns: 1fr; gap: 28px; }
   .hs-years-line { display: none; }
   .hs-laptop { width: 80%; }
-  .hs-cta-art { margin: 0 -8vw calc(-1 * var(--pad)); padding: 10vh 8vw; }
   .hs-panels { height: 70vw; gap: 12px; }
 }
 
