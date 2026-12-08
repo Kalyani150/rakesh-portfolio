@@ -89,7 +89,6 @@ export default function HomeStory({ projects = [] }) {
 
       {/* closing call to action */}
       <section className="hs-cta">
-        <span className="hs-arc" aria-hidden="true" />
         <div className="hs-cta-copy hs-rise">
           <span className="hs-eyebrow">Let’s work together</span>
           <h2>Have a project in mind?<br />Let’s make it happen.</h2>
@@ -104,12 +103,16 @@ export default function HomeStory({ projects = [] }) {
             )}
           </div>
         </div>
-        <div className="hs-laptop hs-rise" aria-hidden="true">
-          <div className="hs-screen">
-            <b>Rakesh<br />Parvathneni</b>
-            <small>UI/UX Designer</small>
+        {/* image side: the hero's crimson background and 3D corridor, with the laptop on it */}
+        <div className="hs-cta-art" aria-hidden="true">
+          <i className="corr-ceil" /><i className="corr-floor" /><i className="corr-wall" />
+          <div className="hs-laptop hs-rise">
+            <div className="hs-screen">
+              <b>Rakesh<br />Parvathneni</b>
+              <small>UI/UX Designer</small>
+            </div>
+            <div className="hs-base" />
           </div>
-          <div className="hs-base" />
         </div>
       </section>
     </div>

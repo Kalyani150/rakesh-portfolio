@@ -10,6 +10,7 @@ import { AzNav, Loader, PixelTitle } from "../components/AzChrome.jsx";
 import { playLoaderStar } from "../components/LoaderStar.jsx";
 import CraftOrb from "../components/CraftOrb.jsx";
 import HomeStory from "../components/HomeStory.jsx";
+import ProjectStrip from "../components/ProjectStrip.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -197,13 +198,6 @@ export default function Home() {
           .fromTo(c.querySelector(".pk-dot"), { scale: 0.2 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 2 + i * 0.7);
       });
       procTl.to({}, { duration: 0.8 });
-      // ---- round lime badge that follows the page (Airbag): appears after the hero, gone at the methodology ----
-      gsap.set(".home-eye", { autoAlpha: 0, scale: 0.4 });
-      ScrollTrigger.create({
-        trigger: ".mywork", start: "top 70%", endTrigger: ".process", end: "top 70%",
-        onToggle: (self) => gsap.to(".home-eye", { autoAlpha: self.isActive ? 1 : 0, scale: self.isActive ? 1 : 0.4, duration: 0.5, ease: "back.out(1.7)" }),
-      });
-      gsap.to(".home-eye i", { scaleY: 0.45, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.18, transformOrigin: "50% 50%" });
 
     }, root);
 
@@ -220,7 +214,6 @@ export default function Home() {
     <div ref={root} className={"home" + (reduceMotion ? " reduce" : "")}>
       <Loader />
       <AzNav current="/" />
-      <span className="az-card-eye home-eye" aria-hidden="true"><i /><i /><i /></span>
 
       {/* 1–3 · angled wipe, shrink to card, cube flip */}
       <section id="top" className="intro">
@@ -294,29 +287,7 @@ export default function Home() {
           </div>
           <p className="mw-sub">Designs that help users get things done, whether it’s a website, a product or a dashboard.</p>
         </div>
-        {/* every project screen in a strip that scrolls by on its own; hover pauses it and highlights one */}
-        <div className="ps-strip">
-          <div className="ps-track" style={{ "--dur": `${Math.max(withImg.length, 4) * 5}s` }}>
-            {[0, 1].map((copy) =>
-              withImg.map((p) => (
-                <Link
-                  key={`${copy}-${p.id}`}
-                  className="ps-shot"
-                  to={`/project/${p.id}`}
-                  state={{ project: p }}
-                  aria-hidden={copy === 1 || undefined}
-                  tabIndex={copy === 1 ? -1 : undefined}
-                >
-                  <img src={p.imageUrl} alt={copy === 0 ? p.title : ""} loading="lazy" />
-                  <span className="ps-shot-name">{p.title}</span>
-                </Link>
-              ))
-            )}
-          </div>
-        </div>
-        <div className="mw-more">
-          <Link className="lime-btn" to="/projects">View all projects ↗</Link>
-        </div>
+        <ProjectStrip projects={withImg} />
       </section>
 
       {/* 8 · key phases (staggered boxes with icons) */}
