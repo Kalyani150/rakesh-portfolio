@@ -1,4 +1,4 @@
-// The last four Home sections: design approach, behind the pixels, my journey and the closing call to action.
+// The last three Home sections: behind the pixels, my journey and the closing call to action.
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
@@ -7,28 +7,11 @@ import { PROFILE } from "../content";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STEPS = [
-  ["search", "Understand", "Clarify the goal and requirements"],
-  ["layers", "Structure", "Organise content and user flow"],
-  ["pen", "Design", "Create clean, usable interfaces"],
-  ["sliders", "Refine", "Review, improve and finalise"],
-];
-
 const JOURNEY = [
   ["2023", "Explored UI/UX design and built a strong foundation."],
   ["2024", "Worked on real-world projects across web and product."],
   ["2025", "Joined KBK Business Solutions and designed multiple digital experiences."],
 ];
-
-const ICONS = {
-  search: <><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>,
-  layers: <><path d="M12 3 3 8l9 5 9-5-9-5Z" /><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5" /></>,
-  pen: <><path d="M4 20c4-1 6-3 8-6l5-8a2 2 0 0 0-3-2l-6 7c-2 3-3.5 5-4 9Z" /><path d="M4 20 9.5 14.5" /></>,
-  sliders: <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0M14 5v4M8 10v4M16 15v4" />,
-};
-const Icon = ({ name }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[name]}</svg>
-);
 
 export default function HomeStory({ projects = [] }) {
   const root = useRef(null);
@@ -43,12 +26,8 @@ export default function HomeStory({ projects = [] }) {
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         });
       });
-      gsap.from(".hs-step", {
-        y: 40, opacity: 0, stagger: 0.12, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: ".hs-steps", start: "top 85%", once: true },
-      });
       gsap.from(".hs-panel", {
-        y: 80, opacity: 0, rotation: 0, stagger: 0.15, duration: 1, ease: "power3.out",
+        y: 80, opacity: 0, rotation: 0, stagger: 0.15, duration: 1, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: ".hs-panels", start: "top 80%", once: true },
       });
       gsap.from(".hs-year", {
@@ -65,27 +44,6 @@ export default function HomeStory({ projects = [] }) {
 
   return (
     <div ref={root} className="hs">
-      {/* design approach */}
-      <section className="hs-approach">
-        <span className="hs-glow" aria-hidden="true" />
-        <div className="hs-head hs-rise">
-          <div>
-            <span className="hs-eyebrow">My design approach</span>
-            <h2>From problem<br />to a <em>meaningful</em><br />solution.</h2>
-          </div>
-          <p>A simple, practical process I follow for most of my projects — from understanding the goal to delivering a polished experience.</p>
-        </div>
-        <ol className="hs-steps">
-          {STEPS.map(([icon, title, text]) => (
-            <li key={title} className="hs-step">
-              <span className="hs-step-ico"><Icon name={icon} /></span>
-              <b>{title}</b>
-              <span>{text}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       {/* behind the pixels */}
       <section className="hs-pixels">
         <div className="hs-pixels-copy hs-rise">
