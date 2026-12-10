@@ -333,7 +333,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <HomeStory projects={projects} />
+      <HomeStory />
       <AzFooter />
     </div>
   );

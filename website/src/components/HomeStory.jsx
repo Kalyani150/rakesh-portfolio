@@ -13,21 +13,10 @@ const JOURNEY = [
   ["2025", "Professional experience", "Joined KBK Business Solutions Pvt. Ltd. in June 2025 as a UI/UX Designer and began working on real-world website, landing page and dashboard projects."],
 ];
 
-// One collage card showing a real project screenshot, with its name on hover.
-function Shot({ p, cls }) {
-  return (
-    <div className={"hs-panel hs-shot " + cls}>
-      <img src={p.imageUrl} alt="" loading="lazy" />
-      <span className="hs-shot-name">{p.title}</span>
-    </div>
-  );
-}
 
-export default function HomeStory({ projects = [] }) {
+export default function HomeStory() {
   const root = useRef(null);
   const resume = useResume();
-  // up to three different projects with a screenshot fill the collage cards
-  const shots = projects.filter((p) => p.imageUrl).slice(0, 3);
 
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -63,41 +52,36 @@ export default function HomeStory({ projects = [] }) {
           <h2>A closer look at the details behind the designs.</h2>
           <p>Explore selected screens, layout explorations and interface details from the digital experiences I’ve worked on.</p>
         </div>
-        {/* overlapping collage: orange block, dashboard screen, wireframe and style card */}
+        {/* overlapping collage: dashboard screen, wireframe card and style card */}
         <div className="hs-panels hs-collage" aria-hidden="true">
-          <i className="hs-block" />
-          {shots[0] ? <Shot p={shots[0]} cls="hs-dash" /> : (
           <div className="hs-panel hs-dash">
-            <div className="d-side"><b /><i /><i /><i /><i /></div>
+            <div className="d-side"><b /><i /><i /><i /><i /><i /></div>
             <div className="d-main">
               <span className="d-title">Online DB extractor</span>
               <div className="d-stats">
                 <span><small>Records</small><b>12.4K</b></span>
-                <span className="pink"><small>Accuracy</small><b>98%</b></span>
-                <span><small>Avg time</small><b>3.2s</b></span>
+                <span className="hot"><small>Accuracy</small><b>98%</b></span>
+                <span><small>Avg. time</small><b>3.2s</b></span>
               </div>
-              <svg className="d-chart" viewBox="0 0 200 60" preserveAspectRatio="none">
-                <path d="M0 48 L22 40 L40 44 L62 26 L84 34 L106 18 L128 28 L150 12 L172 22 L200 8" fill="none" stroke="#bdff00" strokeWidth="2.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                <path d="M0 54 L30 50 L58 52 L90 42 L120 46 L150 36 L180 40 L200 32" fill="none" stroke="#5b8cff" strokeWidth="1.6" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              </svg>
+              <div className="d-chartbox">
+                <svg className="d-chart" viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <path d="M0 46 L28 38 L50 42 L76 26 L100 32 L126 16 L150 24 L176 12 L200 20" fill="none" stroke="#bdff00" strokeWidth="2.4" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                </svg>
+              </div>
+              <i className="d-rule" /><i className="d-rule" />
             </div>
           </div>
-          )}
-          {shots[1] ? <Shot p={shots[1]} cls="hs-wire" /> : (
           <div className="hs-panel hs-wire">
             <i className="w-hero" />
             <div className="w-grid two"><i /><i /></div>
-            <i className="w-line" /><i className="w-line short" />
+            <i className="w-line" />
           </div>
-          )}
-          {shots[2] ? <Shot p={shots[2]} cls="hs-style" /> : (
           <div className="hs-panel hs-style">
             <span className="hs-aa">Aa</span>
             <div className="hs-swatches"><i /><i /><i /><i /></div>
             <i className="hs-pill" />
-            <div className="hs-type"><i /><i /></div>
+            <i className="hs-pill ghost" />
           </div>
-          )}
         </div>
       </section>
 

@@ -2184,7 +2184,7 @@ a.float-item:hover .float-name { opacity: 1; }
 .mw-hint { position: relative; z-index: 1; margin: clamp(14px, 2vh, 20px) 0 0; font-size: 13px; color: rgba(42,15,28,.5); }
 /* the play area is the lower part of the card: no box of its own, reaching the card's edges */
 .home .mywork .drop-box { position: relative; z-index: 1; margin: 0 calc(-1 * var(--pad)) 16px; }
-.home .mywork .drop-stage { height: clamp(460px, 72vh, 760px); background: none; border: 0; border-radius: 0; }
+.home .mywork .drop-stage { height: clamp(280px, calc(100vh - 380px), 620px); background: none; border: 0; border-radius: 0; }
 @media (max-width: 900px) {
   .home .mywork .mw-head { grid-template-columns: minmax(0, 1fr); }
   .mw-right { flex-wrap: wrap; }
@@ -2212,3 +2212,33 @@ a.float-item:hover .float-name { opacity: 1; }
 .ab2-job:hover { background: #154a3c; }
 .ab2-job:hover .ab2-pill { background: var(--lime); color: var(--ink); }
 .ab2-job:hover b { color: var(--lime); }
+
+/* ---- behind the pixels: illustrated collage like the reference ---- */
+.hs-panels.hs-collage { aspect-ratio: 1.28; max-width: 660px; }
+.hs-collage .hs-dash { left: 27%; top: 15%; width: 55%; height: 56%; grid-template-columns: 12% 1fr; background: #121d4d; border-radius: clamp(10px, 1.2vw, 16px); overflow: hidden; box-shadow: 0 18px 40px -18px rgba(0,0,0,.5); }
+.hs-collage .d-side { background: transparent; gap: 9%; padding-top: 30%; }
+.hs-collage .d-side b { width: 48%; }
+.hs-collage .d-side i { width: 34%; height: 3px; }
+.hs-collage .d-main { grid-template-rows: auto auto 1fr auto auto; gap: 7%; padding: 9% 7% 7% 2%; }
+.hs-collage .d-title { font-size: clamp(8px, .85vw, 13px); }
+.hs-collage .d-stats { gap: 5%; }
+.hs-collage .d-stats span { background: #233174; padding: 9% 10%; border-radius: 6px; }
+.hs-collage .d-stats small { font-size: clamp(5px, .5vw, 8px); opacity: .75; }
+.hs-collage .d-stats b { font-size: clamp(10px, 1.2vw, 19px); color: #bdff00; }
+.hs-collage .d-stats .hot b { color: #ff6620; }
+.hs-collage .d-chartbox { background: #1b2862; border-radius: 6px; padding: 6% 5%; min-height: 0; }
+.hs-collage .d-rule { display: block; height: 2px; border-radius: 2px; background: rgba(255,255,255,.18); }
+.hs-collage .hs-wire { left: 0; top: 36%; width: 34%; height: 51%; padding: 7%; grid-template-rows: 1.5fr 1fr auto; gap: 7%; rotate: -3deg; background: #fff; box-shadow: 0 18px 36px -16px rgba(0,0,0,.35); }
+.hs-collage .hs-wire .w-hero, .hs-collage .hs-wire .w-grid i { background: #eceae5; border-radius: 6px; }
+.hs-collage .hs-wire .w-line { height: 5px; width: 70%; background: #e4e2dd; border-radius: 3px; }
+.hs-collage .hs-style { left: 68%; top: 39%; width: 31%; height: 51%; padding: 9% 8%; gap: 10%; rotate: 5deg; background: #fff; box-shadow: 0 18px 36px -16px rgba(0,0,0,.35); }
+.hs-collage .hs-swatches i { width: 19%; }
+.hs-collage .hs-swatches i:nth-child(1) { background: #b91b4c; }
+.hs-collage .hs-swatches i:nth-child(2) { background: #ff6620; }
+.hs-collage .hs-swatches i:nth-child(3) { background: #bdff00; }
+.hs-collage .hs-swatches i:nth-child(4) { background: #111; }
+.hs-collage .hs-pill { height: clamp(14px, 1.6vw, 24px); width: 85%; background: #b91b4c; }
+.hs-collage .hs-pill.ghost { background: transparent; border: 1.5px solid #111; }
+/* journey: every year pill the same height, centred on the timeline (line sits at 17px = half of 34px) */
+.hs-year { align-content: start; }
+.hs-year-pill { display: inline-flex; align-items: center; height: 34px; padding: 0 18px; line-height: 1; }
