@@ -4,8 +4,7 @@ import AzFooter from "../components/AzFooter.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { Loader, Logo, ResumeButton } from "../components/AzChrome.jsx";
-import { playLoaderStar } from "../components/LoaderStar.jsx";
+import { Logo, ResumeButton } from "../components/AzChrome.jsx";
 import { ServicesBottom, ServicesTop } from "../components/ServiceSections.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,26 +31,16 @@ export default function Services() {
     }
 
     const lenis = new Lenis({ lerp: 0.1 });
-    lenis.stop(); // locked while the loader plays, like the reference
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // ---------------- loader: star draws itself, colour shifts, panel lifts away ----------------
-      gsap.set(".sx-hero h1 .line > span", { yPercent: 115 });
-      gsap.set(".sx-hero .az-hero-sub > *", { opacity: 0, y: 24 });
-      gsap.set(".az-nav", { opacity: 0, y: -20 });
-
-      playLoaderStar(gsap.timeline({ delay: 0.2 }))
-        .to(".az-loader", { backgroundColor: "#b91b4c", duration: 1.2, ease: "none" }, 0.9)
-        .to(".az-loader", { yPercent: -100, duration: 1, ease: "power4.inOut" }, 2.7)
-        .add(() => lenis.start(), 3.4)
-        .to(".sx-hero h1 .line > span", { yPercent: 0, duration: 1.2, stagger: 0.12, ease: "power4.out" }, 3.0)
-        .to(".sx-hero .az-hero-sub > *", { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" }, 3.4)
-        .to(".az-nav", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.4)
-        .set(".az-loader", { display: "none" });
+      // no loader: the page opens straight away, the heading just rises in
+      gsap.timeline()
+        .from(".sx-hero h1 .line > span", { yPercent: 115, duration: 1, stagger: 0.1, ease: "power4.out" }, 0)
+        .from(".sx-hero .az-hero-sub > *", { opacity: 0, y: 24, duration: 0.8, stagger: 0.1, ease: "power3.out" }, 0.3);
 
       // the box grows to full screen as you scroll
       const grow = { trigger: ".sx-hero", start: "top top", end: "bottom 30%", scrub: true };
@@ -82,8 +71,6 @@ export default function Services() {
 
   return (
     <div ref={root} className="az sx-page">
-      {/* loader */}
-      <Loader />
 
       {/* nav */}
       <header className="az-nav">

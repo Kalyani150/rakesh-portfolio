@@ -2184,7 +2184,7 @@ a.float-item:hover .float-name { opacity: 1; }
 .mw-hint { position: relative; z-index: 1; margin: clamp(14px, 2vh, 20px) 0 0; font-size: 13px; color: rgba(42,15,28,.5); }
 /* the play area is the lower part of the card: no box of its own, reaching the card's edges */
 .home .mywork .drop-box { position: relative; z-index: 1; margin: 0 calc(-1 * var(--pad)) 16px; }
-.home .mywork .drop-stage { height: clamp(340px, 50vh, 500px); background: none; border: 0; border-radius: 0; }
+.home .mywork .drop-stage { height: clamp(460px, 72vh, 760px); background: none; border: 0; border-radius: 0; }
 @media (max-width: 900px) {
   .home .mywork .mw-head { grid-template-columns: minmax(0, 1fr); }
   .mw-right { flex-wrap: wrap; }
