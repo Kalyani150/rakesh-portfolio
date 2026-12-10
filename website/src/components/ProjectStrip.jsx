@@ -11,7 +11,7 @@ const SIZES = [1.35, 0.85, 1.1, 0.75, 1.2, 0.95, 1.45, 0.8, 1.05];
 export default function ProjectStrip({ projects }) {
   const stageRef = useRef(null);
   const down = useRef(null);
-  usePhysicsBox(stageRef, { selector: ".drop-shot", radius: () => 10, count: projects.length, freezeOnHover: true });
+  usePhysicsBox(stageRef, { selector: ".drop-shot", radius: () => 10, count: projects.length, freezeOnHover: true, upright: true });
 
   // a drag ends in a click event too: swallow it so throwing a screen doesn't open the project
   const onPointerDown = (e) => { down.current = { x: e.clientX, y: e.clientY }; };

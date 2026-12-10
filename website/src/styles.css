@@ -1861,7 +1861,12 @@ a.float-item:hover .float-name { opacity: 1; }
 /* My work: project screens drop into a box and can be grabbed and thrown (same physics as About › Skills) */
 .mywork .drop-box { max-width: 1240px; margin: 0 auto; padding: 0; background: none; }
 .drop-hint { margin: 0 0 14px; font-size: 14px; color: rgba(0,0,0,.55); }
-.drop-stage { height: clamp(360px, 56vh, 520px); border-radius: 18px; background: #eceae4; border: 1px solid rgba(0,0,0,.06); }
+/* the play area: a dark stage with a soft crimson/orange glow and a faint dot grid, so the screens stand out */
+.drop-stage { height: clamp(480px, 78vh, 760px); border-radius: 22px; background-color: #121214;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px),
+    radial-gradient(ellipse 60% 55% at 78% 95%, rgba(255,102,32,.28), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 15% 100%, rgba(185,27,76,.38), transparent 70%);
+  background-size: 22px 22px, 100% 100%, 100% 100%; border: 0; box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
 /* each screen has its own size (--s). The physics sets the link transform; the hover zoom lives on the inner .drop-zoom
    (scaling the link itself would also scale its position and push it out of the box) */
 .drop-shot { --s: 1; --grow: calc(1 + .6 / var(--s)); position: absolute; top: 0; left: 0; z-index: 1; visibility: hidden; display: block;
@@ -1874,8 +1879,8 @@ a.float-item:hover .float-name { opacity: 1; }
 .drop-shot:hover, .drop-shot:focus-visible { z-index: 5; outline: none; }
 .drop-shot:hover .drop-zoom, .drop-shot:focus-visible .drop-zoom { scale: var(--grow); }
 /* project name: plain text above the screen, shown on hover (font divided by the grow so it reads ~14px) */
-.drop-name { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 4px; color: #000;
-  font-size: calc(14px / var(--grow)); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none;
+.drop-name { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 4px; color: #fff;
+  font-size: calc(14px / var(--grow)); text-shadow: 0 1px 6px rgba(0,0,0,.6); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none;
   opacity: 0; transition: opacity .25s; }
 .drop-shot:hover .drop-name, .drop-shot:focus-visible .drop-name { opacity: 1; }
 .drop-stage.still .drop-shot { position: relative; visibility: visible; }

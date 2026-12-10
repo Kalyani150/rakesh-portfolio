@@ -10,7 +10,8 @@ const WALL = 120;
 const STEP = 1000 / 60;
 
 // freezeOnHover: hold an item still while the cursor rests on it (so a hover zoom does not shake).
-export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h / 2, count = 0, freezeOnHover = false }) {
+export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h / 2, count = 0, freezeOnHover = false, upright = false }) {
+  // upright: once an item slows down it turns back to straight (angle 0), so nothing ends up tilted or upside down
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -122,6 +123,15 @@ export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h
         Engine.update(engine, STEP);
         owed -= STEP;
       }
+      if (upright) pairs.forEach(({ body }) => {
+        if (body.isStatic || body.isSleeping || drag.body === body) return;
+        const speed = Math.hypot(body.velocity.x, body.velocity.y);
+        if (speed > 2.5) return; // let it tumble while flying
+        const a = Math.atan2(Math.sin(body.angle), Math.cos(body.angle)); // nearest equivalent angle in -PI..PI
+        if (Math.abs(a) < 0.002) { Body.setAngle(body, 0); Body.setAngularVelocity(body, 0); return; }
+        Body.setAngle(body, a);
+        Body.setAngularVelocity(body, -a * 0.12);
+      });
       pairs.forEach((p, i) => {
         const { x, y } = p.body.position;
         if (y > H + 200 || x < -100 || x > W + 100) { if (held === p.body) unhold(); drop(p, i); } // flung out: drop it again
@@ -176,5 +186,5 @@ export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h
       Composite.clear(engine.world, false);
       Engine.clear(engine);
     };
-  }, [stageRef, selector, count, freezeOnHover]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [stageRef, selector, count, freezeOnHover, upright]); // eslint-disable-line react-hooks/exhaustive-deps
 }
