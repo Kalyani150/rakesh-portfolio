@@ -124,7 +124,8 @@ export default function Home() {
         scrollTrigger: {
           trigger: ".intro",
           start: "top top",
-          end: "+=520%",
+          // the cube turns only once (two faces), so the pin is just long enough for that
+          end: "+=300%",
           pin: ".intro-stage",
           scrub: 0.6,
         },
@@ -134,17 +135,17 @@ export default function Home() {
         .to(".intro-hero", { opacity: 0.12, duration: 1 }, 0)
         .to(".intro-stage", { backgroundColor: PAPER, duration: 0.001 }, 1)
         .to(".corr", { autoAlpha: 0, duration: 0.5 }, 1)
-        .fromTo(".panel-copy", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 1)
-        .to(".intro-panel", { clipPath: "inset(6vh 5vw 6vh 5vw round 28px)", duration: 1 }, 1.7)
-        .to(".device", { autoAlpha: 1, duration: 0.4 }, 2.4)
+        .fromTo(".panel-copy", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 1)
+        .to(".intro-panel", { clipPath: "inset(6vh 5vw 6vh 5vw round 28px)", duration: 0.8 }, 1.4)
+        .to(".device", { autoAlpha: 1, duration: 0.4 }, 1.8)
         // swap the flat panel for the identical front face of the 3D cube
-        .set(".intro-panel", { autoAlpha: 0 }, 3.2)
-        .set(".cube-wrap", { autoAlpha: 1 }, 3.2)
-        .fromTo(".cube", { rotationX: 0 }, { rotationX: 90, ease: "power2.inOut", duration: 1.3 }, 3.2)
-        .to(".device-a", { autoAlpha: 0, duration: 0.3 }, 3.7)
-        .to(".device-b", { autoAlpha: 1, duration: 0.3 }, 3.7)
-        .to(".device-card", { backgroundColor: "#ffffff", duration: 0.3 }, 3.7)
-        .to({}, { duration: 1.2 }, 4.5); // hold on the grey card
+        .set(".intro-panel", { autoAlpha: 0 }, 2.5)
+        .set(".cube-wrap", { autoAlpha: 1 }, 2.5)
+        .fromTo(".cube", { rotationX: 0 }, { rotationX: 90, ease: "power2.inOut", duration: 1.1 }, 2.5)
+        .to(".device-a", { autoAlpha: 0, duration: 0.3 }, 2.9)
+        .to(".device-b", { autoAlpha: 1, duration: 0.3 }, 2.9)
+        .to(".device-card", { backgroundColor: "#ffffff", duration: 0.3 }, 2.9)
+        .to({}, { duration: 0.4 }, 3.6); // brief hold on "The ground I know"
 
       // ---- 5. Services: dim → bright word reveal, then the list ----
       gsap.utils.toArray(".reveal").forEach((el) => {
@@ -252,8 +253,8 @@ export default function Home() {
             <i className="device-frame f1" />
             <i className="device-frame f2" />
             <div className="device-card">
-              <span className="device-a"><b /><b /></span>
-              <span className="device-b"><em><i /><i /><i /></em></span>
+              <span className="device-a"><DesignArt /></span>
+              <span className="device-b"><GroundArt /></span>
             </div>
           </div>
         </div>
@@ -356,6 +357,64 @@ function AboutFace() {
         and 20+ landing pages from brief to developer handoff.
       </h2>
     </div>
+  );
+}
+
+// Right-hand card on the "A UI/UX designer" face: a screen being designed
+// (wireframe layout, selected image block, cursor, colour swatches, type).
+function DesignArt() {
+  return (
+    <svg viewBox="0 0 200 230" fill="none" aria-hidden="true">
+      <rect x="18" y="26" width="164" height="136" rx="10" fill="#fff" fillOpacity=".1" stroke="#fff" strokeWidth="2" />
+      <circle cx="32" cy="40" r="3.5" fill="#fff" /><circle cx="44" cy="40" r="3.5" fill="#fff" fillOpacity=".7" /><circle cx="56" cy="40" r="3.5" fill="#fff" fillOpacity=".45" />
+      <path d="M18 52h164" stroke="#fff" strokeOpacity=".5" strokeWidth="1.5" />
+      <rect x="30" y="64" width="78" height="10" rx="3" fill="#fff" />
+      <rect x="30" y="80" width="58" height="6" rx="3" fill="#fff" fillOpacity=".6" />
+      <rect x="30" y="92" width="44" height="6" rx="3" fill="#fff" fillOpacity=".6" />
+      <rect x="30" y="106" width="38" height="13" rx="6.5" fill="#ff6620" />
+      <rect x="122" y="64" width="48" height="52" rx="5" stroke="#fff" strokeWidth="1.5" />
+      <path d="M126 108l12-15 9 10 6-6 13 11" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="157" cy="78" r="4" fill="#fff" />
+      <rect x="117" y="59" width="58" height="62" stroke="#bdff00" strokeWidth="1.5" strokeDasharray="4 3" />
+      <rect x="114" y="56" width="6" height="6" fill="#fff" /><rect x="172" y="56" width="6" height="6" fill="#fff" />
+      <rect x="114" y="118" width="6" height="6" fill="#fff" /><rect x="172" y="118" width="6" height="6" fill="#fff" />
+      <rect x="30" y="130" width="40" height="22" rx="4" stroke="#fff" strokeOpacity=".7" strokeWidth="1.5" />
+      <rect x="80" y="130" width="40" height="22" rx="4" stroke="#fff" strokeOpacity=".7" strokeWidth="1.5" />
+      <rect x="130" y="130" width="40" height="22" rx="4" stroke="#fff" strokeOpacity=".7" strokeWidth="1.5" />
+      <path d="M160 104l18 8-8 2.5-3.5 8z" fill="#fff" stroke="#841a3b" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="30" cy="196" r="10" fill="#fff" />
+      <circle cx="56" cy="196" r="10" fill="#ff6620" />
+      <circle cx="82" cy="196" r="10" fill="#841a3b" stroke="#fff" strokeWidth="1.5" />
+      <circle cx="108" cy="196" r="10" fill="#bdff00" />
+      <text x="182" y="204" textAnchor="end" fill="#fff" fontSize="26" fontWeight="700" fontFamily="Inter Tight, sans-serif">Aa</text>
+    </svg>
+  );
+}
+
+// Right-hand card on "The ground I know" face: stacked website pages handed
+// off to developers (code badge), with the 10+ / 20+ counts from the copy.
+function GroundArt() {
+  return (
+    <svg viewBox="0 0 200 230" fill="none" aria-hidden="true">
+      <rect x="50" y="16" width="132" height="100" rx="8" stroke="#3a0e1d" strokeOpacity=".25" strokeWidth="1.5" />
+      <rect x="36" y="28" width="136" height="104" rx="8" fill="#fff" stroke="#3a0e1d" strokeOpacity=".45" strokeWidth="1.5" />
+      <rect x="20" y="42" width="140" height="110" rx="8" fill="#fff" stroke="#3a0e1d" strokeWidth="2" />
+      <circle cx="32" cy="54" r="3" fill="#ff6620" /><circle cx="42" cy="54" r="3" fill="#3a0e1d" fillOpacity=".4" /><circle cx="52" cy="54" r="3" fill="#3a0e1d" fillOpacity=".4" />
+      <path d="M20 64h140" stroke="#3a0e1d" strokeOpacity=".3" strokeWidth="1.5" />
+      <rect x="32" y="76" width="70" height="9" rx="3" fill="#3a0e1d" />
+      <rect x="32" y="90" width="52" height="5" rx="2.5" fill="#3a0e1d" fillOpacity=".4" />
+      <rect x="32" y="102" width="34" height="11" rx="5.5" fill="#ff6620" />
+      <rect x="110" y="74" width="38" height="40" rx="4" fill="#3a0e1d" fillOpacity=".08" stroke="#3a0e1d" strokeOpacity=".4" strokeWidth="1.5" />
+      <rect x="32" y="124" width="34" height="18" rx="3" stroke="#3a0e1d" strokeOpacity=".4" strokeWidth="1.5" />
+      <rect x="73" y="124" width="34" height="18" rx="3" stroke="#3a0e1d" strokeOpacity=".4" strokeWidth="1.5" />
+      <rect x="114" y="124" width="34" height="18" rx="3" stroke="#3a0e1d" strokeOpacity=".4" strokeWidth="1.5" />
+      <circle cx="166" cy="146" r="18" fill="#b91b4c" />
+      <path d="M159 140l-6 6 6 6M173 140l6 6-6 6M168 137l-4 18" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="20" y="196" fill="#ff6620" fontSize="28" fontWeight="700" fontFamily="Inter Tight, sans-serif">10+</text>
+      <text x="20" y="214" fill="#3a0e1d" fontSize="11" fontFamily="Inter Tight, sans-serif">websites</text>
+      <text x="104" y="196" fill="#ff6620" fontSize="28" fontWeight="700" fontFamily="Inter Tight, sans-serif">20+</text>
+      <text x="104" y="214" fill="#3a0e1d" fontSize="11" fontFamily="Inter Tight, sans-serif">landing pages</text>
+    </svg>
   );
 }
 

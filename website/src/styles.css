@@ -1350,10 +1350,7 @@ a.float-item:hover .float-name { opacity: 1; }
   box-shadow: 0 18px 44px rgba(0,0,0,.10);
 }
 .device-card span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.device-a b { width: 22%; aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; }
-.device-a b + b { margin-left: -8%; }
-.device-b em { display: flex; flex-direction: column; gap: 4%; padding: 4%; width: 28%; border: 1.5px solid #3a0e1d; border-radius: 999px; font-style: normal; }
-.device-b i { display: block; aspect-ratio: 1; border: 2px solid #ff6620; border-radius: 50%; }
+.device-card svg { width: 84%; height: auto; display: block; }
 .device-frame { position: absolute; display: block; border: 2.5px solid #841a3b; border-radius: 4px; z-index: 0; }
 .device-frame.f1 { width: 120%; height: 72%; left: -30%; top: -6%; transform: rotate(-24deg); }
 .device-frame.f2 { width: 120%; height: 68%; right: -32%; bottom: -6%; transform: rotate(-15deg); }
@@ -1815,6 +1812,44 @@ a.float-item:hover .float-name { opacity: 1; }
   .hs-laptop { width: 80%; }
   .hs-panels { height: 70vw; gap: 12px; }
 }
+
+/* behind the pixels: overlapping collage (orange block, navy dashboard, wireframe, style card) */
+.hs-panels.hs-collage { display: block; position: relative; height: auto; aspect-ratio: 1.45; width: 100%; max-width: 640px; justify-self: end; }
+.hs-collage > * { position: absolute; }
+.hs-block { left: 48%; top: 17%; width: 52%; height: 83%; background: #ff6620; border-radius: 4px; }
+.hs-collage .hs-panel { border-radius: clamp(8px, 1vw, 14px); }
+.hs-dash { left: 30%; top: 2%; width: 54%; height: 62%; background: #16204a; color: #fff; display: grid; grid-template-columns: 13% 1fr; z-index: 1; }
+.d-side { background: #0f1738; display: grid; align-content: start; justify-items: center; gap: 12%; padding-top: 22%; }
+.d-side b { width: 42%; aspect-ratio: 1; border-radius: 50%; background: #bdff00; }
+.d-side i { width: 40%; height: 3px; border-radius: 2px; background: rgba(255,255,255,.35); }
+.d-main { display: grid; grid-template-rows: auto auto 1fr; gap: 9%; padding: 8% 8% 6%; min-width: 0; }
+.d-title { font-size: clamp(7px, .7vw, 11px); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.d-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
+.d-stats span { display: grid; gap: 2px; padding: 8% 10%; border-radius: 5px; background: #24306a; }
+.d-stats small { font-size: clamp(5px, .45vw, 8px); opacity: .6; }
+.d-stats b { font-size: clamp(9px, 1vw, 16px); color: #8fb0ff; }
+.d-stats .pink b { color: #ff7aa8; }
+.d-chart { width: 100%; height: 100%; min-height: 0; }
+.hs-collage .hs-wire { left: 1%; top: 34%; width: 32%; height: 50%; padding: 8%; display: grid; grid-template-rows: 1.4fr 1fr auto auto; gap: 7%; align-content: stretch; z-index: 2; rotate: -2deg; border: 1px solid #ecebe7; }
+.hs-wire .w-hero { background: #eceae5; border-radius: 4px; }
+.hs-collage .hs-wire .w-grid.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+.hs-collage .hs-wire .w-grid i { aspect-ratio: auto; }
+.hs-collage .hs-style { left: 66%; top: 18%; width: 33%; height: 52%; padding: 9% 10%; display: grid; align-content: start; gap: 9%; z-index: 2; rotate: 5deg; }
+.hs-collage .hs-aa { font-family: inherit; font-weight: 700; font-size: clamp(22px, 2.6vw, 42px); line-height: 1; }
+.hs-collage .hs-swatches { display: flex; gap: 8%; }
+.hs-collage .hs-swatches i { width: 18%; aspect-ratio: 1; border-radius: 50%; }
+.hs-collage .hs-swatches i:nth-child(3) { background: #ffb020; }
+.hs-pill { display: block; height: clamp(8px, .9vw, 14px); border-radius: 99px; background: #e0306b; }
+.hs-collage .hs-type i { height: 4px; }
+@media (max-width: 900px) { .hs-panels.hs-collage { height: auto; justify-self: center; } }
+/* collage cards filled with real project screenshots */
+.hs-collage .hs-shot { display: block; padding: 0; background: #15151a; border: 0; }
+.hs-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: scale .6s ease; }
+.hs-shot:hover img { scale: 1.05; }
+.hs-shot-name { position: absolute; inset: auto 0 0; padding: 22px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: #fff; font-size: clamp(11px, .9vw, 14px); font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.hs-shot:hover .hs-shot-name { opacity: 1; transform: none; }
+/* keep collage cards in place on hover (the shared hover rule sets position: relative) */
+.hs-collage > .hs-panel:hover { position: absolute; z-index: 3; }
 
 /* ---- Home › My work: project screens in a strip that scrolls by on its own ---- */
 .mywork { position: relative; background: #fff; color: #000; padding: 10vh 8vw 14vh; }
