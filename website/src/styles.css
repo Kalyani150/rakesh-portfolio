@@ -1862,12 +1862,21 @@ a.float-item:hover .float-name { opacity: 1; }
 .mywork .drop-box { max-width: 1240px; margin: 0 auto; padding: 0; background: none; }
 .drop-hint { margin: 0 0 14px; font-size: 14px; color: rgba(0,0,0,.55); }
 .drop-stage { height: clamp(360px, 56vh, 520px); border-radius: 18px; background: #eceae4; border: 1px solid rgba(0,0,0,.06); }
-.drop-shot { position: absolute; top: 0; left: 0; visibility: hidden; display: block; width: clamp(120px, 11vw, 176px); aspect-ratio: 16 / 10;
-  border-radius: 10px; overflow: hidden; background: #15151a; user-select: none; touch-action: none; will-change: transform;
-  box-shadow: 0 10px 22px -10px rgba(0,0,0,.45); outline: 3px solid transparent; outline-offset: 2px; transition: outline-color .25s, box-shadow .25s; }
-.drop-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none; }
-.drop-shot:hover, .drop-shot:focus-visible { outline-color: #ff6620; box-shadow: 0 16px 30px -12px rgba(185,27,76,.55); }
-.drop-name { position: absolute; inset: auto 0 0; padding: 16px 8px 6px; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.2; opacity: 0; transition: opacity .25s; pointer-events: none; }
+/* each screen has its own size (--s). The physics sets the link transform; the hover zoom lives on the inner .drop-zoom
+   (scaling the link itself would also scale its position and push it out of the box) */
+.drop-shot { --s: 1; --grow: calc(1 + .6 / var(--s)); position: absolute; top: 0; left: 0; z-index: 1; visibility: hidden; display: block;
+  width: calc(var(--s) * clamp(104px, 9.5vw, 150px)); aspect-ratio: 16 / 10; user-select: none; touch-action: none; will-change: transform;
+ }
+.drop-zoom { position: relative; display: block; width: 100%; height: 100%; scale: 1; transition: scale .3s cubic-bezier(.2,.8,.2,1); }
+.drop-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none;
+  border-radius: 10px; background: #15151a; box-shadow: 0 10px 22px -10px rgba(0,0,0,.45); }
+/* hover: the screen just gets bigger */
+.drop-shot:hover, .drop-shot:focus-visible { z-index: 5; outline: none; }
+.drop-shot:hover .drop-zoom, .drop-shot:focus-visible .drop-zoom { scale: var(--grow); }
+/* project name: plain text above the screen, shown on hover (font divided by the grow so it reads ~14px) */
+.drop-name { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 4px; color: #000;
+  font-size: calc(14px / var(--grow)); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity .25s; }
 .drop-shot:hover .drop-name, .drop-shot:focus-visible .drop-name { opacity: 1; }
 .drop-stage.still .drop-shot { position: relative; visibility: visible; }
 /* less white between the "My work" arrows and "From problem to solution" */

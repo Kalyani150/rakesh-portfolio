@@ -4,12 +4,13 @@
 import { useEffect } from "react";
 import Matter from "matter-js";
 
-const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint } = Matter;
+const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Sleeping } = Matter;
 
 const WALL = 120;
 const STEP = 1000 / 60;
 
-export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h / 2, count = 0 }) {
+// freezeOnHover: hold an item still while the cursor rests on it (so a hover zoom does not shake).
+export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h / 2, count = 0, freezeOnHover = false }) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -26,7 +27,8 @@ export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h
     let last = 0;
     let owed = 0;
 
-    const engine = Engine.create();
+    // sleeping lets bodies that have come to rest stop completely instead of micro-jittering
+    const engine = Engine.create({ enableSleeping: true });
     engine.gravity.y = 1;
 
     const wall = { isStatic: true };
@@ -76,12 +78,37 @@ export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h
       Body.setAngle(body, (Math.random() - 0.5) * 0.6);
     };
 
+    // hover freeze: the body under the cursor turns static; grabbing or leaving releases it
+    let held = null;
+    const hold = (body) => {
+      if (held === body || mouse.button === 0) return;
+      unhold();
+      held = body;
+      Body.setStatic(body, true);
+    };
+    const unhold = () => {
+      if (!held) return;
+      Body.setStatic(held, false);
+      Sleeping.set(held, false);
+      held = null;
+    };
+    const unholdOnGrab = () => unhold();
+    if (freezeOnHover) stage.addEventListener("mousedown", unholdOnGrab, true);
+    const hoverOff = [];
+
     const build = () => {
       pairs = Array.from(stage.querySelectorAll(selector), (el, i) => {
         const w = el.offsetWidth;
         const h = el.offsetHeight;
         const body = Bodies.rectangle(0, 0, w, h, { restitution: 0.52, friction: 0.32, frictionAir: 0.012, chamfer: { radius: radius(w, h) } });
         const pair = { el, body, w, h };
+        if (freezeOnHover) {
+          const enter = () => hold(body);
+          const leave = () => held === body && unhold();
+          el.addEventListener("mouseenter", enter);
+          el.addEventListener("mouseleave", leave);
+          hoverOff.push(() => { el.removeEventListener("mouseenter", enter); el.removeEventListener("mouseleave", leave); });
+        }
         drop(pair, i);
         Composite.add(engine.world, body);
         return pair;
@@ -97,7 +124,7 @@ export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h
       }
       pairs.forEach((p, i) => {
         const { x, y } = p.body.position;
-        if (y > H + 200 || x < -100 || x > W + 100) drop(p, i); // flung out: drop it again
+        if (y > H + 200 || x < -100 || x > W + 100) { if (held === p.body) unhold(); drop(p, i); } // flung out: drop it again
         p.el.style.transform = `translate(${x - p.w / 2}px, ${y - p.h / 2}px) rotate(${p.body.angle}rad)`;
         p.el.style.visibility = "visible";
       });
@@ -141,11 +168,13 @@ export default function usePhysicsBox(stageRef, { selector, radius = (w, h) => h
       stage.removeEventListener("touchend", touchEnd);
       stage.removeEventListener("touchcancel", release);
       window.removeEventListener("mouseup", release);
+      stage.removeEventListener("mousedown", unholdOnGrab, true);
+      hoverOff.forEach((off) => off());
       stage.removeEventListener("mousemove", mouse.mousemove);
       stage.removeEventListener("mousedown", mouse.mousedown);
       stage.removeEventListener("mouseup", mouse.mouseup);
       Composite.clear(engine.world, false);
       Engine.clear(engine);
     };
-  }, [stageRef, selector, count]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [stageRef, selector, count, freezeOnHover]); // eslint-disable-line react-hooks/exhaustive-deps
 }
