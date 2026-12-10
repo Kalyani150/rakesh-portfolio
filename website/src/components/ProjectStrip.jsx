@@ -42,13 +42,12 @@ export default function ProjectStrip({ projects }) {
 
   return (
     <div className="ps-strip ab-fall drop-box" role="group" aria-label="Projects">
-      <p className="drop-hint">Grab a screen and throw it around. Click one to open it.</p>
       <div ref={stageRef} className="fall-stage drop-stage" onPointerDown={onPointerDown} onClickCapture={onClickCapture}>
         {projects.map((p, i) => (
           <Link key={p.id} className="drop-shot" to={`/project/${p.id}`} state={{ project: p }} draggable={false} style={{ "--s": SIZES[i % SIZES.length] }} onMouseEnter={aim}>
             <span className="drop-zoom">
               <img src={p.imageUrl} alt={p.title} draggable={false} />
-              <span className="drop-name">{p.title}</span>
+              <span className="drop-name">{p.title}{p.tag && <small>{p.tag}</small>}</span>
             </span>
           </Link>
         ))}

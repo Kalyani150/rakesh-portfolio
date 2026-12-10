@@ -16,20 +16,20 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PAPER = "#ffffff";
 
+// areas of focus: four categories, each with what it covers (no skill repeated across categories)
 const SERVICES = [
-  "UI/UX design",
-  "Web & landing page design",
-  "SaaS & dashboard design",
-  "Wireframes & user flows",
-  "Booking & e-commerce flows",
+  ["Website & landing page design", "Business websites · Landing pages · Responsive layouts · Information architecture"],
+  ["SaaS & dashboard design", "SaaS interfaces · Admin dashboards · Data management · Tables, filters & analytics"],
+  ["UI/UX design", "User flows · Wireframes · High-fidelity UI · Interface improvements · Developer handoff"],
+  ["Digital product experiences", "Booking experiences · E-commerce interfaces · Multi-step journeys · Web apps"],
 ];
 
 const PHASES = [
-  ["01", "Brief & requirements"],
-  ["02", "Competitor review"],
+  ["01", "Understanding requirements"],
+  ["02", "Reference & competitor review"],
   ["03", "Information architecture"],
-  ["04", "User flows"],
-  ["05", "High-fidelity UI"],
+  ["04", "User flows & wireframes"],
+  ["05", "High-fidelity UI design"],
   ["06", "Developer handoff"],
 ];
 
@@ -222,8 +222,8 @@ export default function Home() {
             <h1 className="sr-only">Rakesh Parvathneni</h1>
             <PixelTitle lines={["Rakesh", "Parvathneni"]} instant={reduceMotion} />
             <div className="hero-tag">
-              <p className="tag-1">UI/UX Designer · Websites, Dashboards &amp; Booking Flows</p>
-              <p className="tag-2">Open to full-time UI/UX roles in Hyderabad.</p>
+              <p className="tag-1">UI/UX Designer</p>
+              <p className="tag-2">I design websites, dashboards and digital experiences{" "}<br />that make complex tasks simple and intuitive.</p>
             </div>
           </div>
 
@@ -259,14 +259,14 @@ export default function Home() {
       <section className="services">
         <span className="side-label"><i /> My areas of focus</span>
         <Words as="p" className="reveal big-p">
-          I work across different digital experiences, bringing ideas to life through thoughtful design. From websites to dashboards, I focus on making every interaction simple, clear and useful.
+          From business websites to SaaS dashboards, these are the kinds of interfaces I design.
         </Words>
         <Words as="p" className="reveal lead-in">My main areas of design are</Words>
         <ul className="svc-list">
-          {SERVICES.map((s) => (
+          {SERVICES.map(([s, d]) => (
             <li key={s} className="svc-item">
               <span className="circle-arrow">→</span>
-              {s}
+              <span className="svc-txt">{s}<small>{d}</small></span>
             </li>
           ))}
         </ul>
@@ -276,14 +276,23 @@ export default function Home() {
 
       {/* 7 · my work: collage of project screens */}
       <section className="mywork">
-        <div className="mw-head">
-          <div>
-            <span className="mw-eyebrow">My work</span>
-            <Words as="h2" className="reveal mw-title">Simple, useful and intuitive experiences.</Words>
+        {/* one card: heading content on top, the project screens fall and pile up underneath */}
+        <div className="mw-card">
+          <span className="mw-blob a" aria-hidden="true" />
+          <span className="mw-blob b" aria-hidden="true" />
+          <div className="mw-head">
+            <div className="mw-left">
+              <span className="mw-pill"><i aria-hidden="true"><b /><b /><b /><b /></i>My work</span>
+              <h2 className="mw-title">Simple, useful and <em>intuitive experiences.</em></h2>
+            </div>
+            <div className="mw-right">
+              <p className="mw-sub">Designs that help users get things done, whether it’s a website, a product or a dashboard.</p>
+              <Link className="mw-all" to="/projects">View All Projects <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
-          <p className="mw-sub">Designs that help users get things done, whether it’s a website, a product or a dashboard.</p>
+          <p className="mw-hint">Grab a screen and throw it around. Click one to open it.</p>
+          <ProjectStrip projects={withImg} />
         </div>
-        <ProjectStrip projects={withImg} />
       </section>
 
       {/* 8 · key phases (staggered boxes with icons) */}
@@ -296,10 +305,10 @@ export default function Home() {
                 <div className="pm-row">
                   <div className="pm-text">
                     <p>
-                      Every project starts with the brief: who it is for, what the business needs and what similar sites already do.
+                      Every design starts with a problem to solve. I begin by understanding the requirements, identifying what users need and organising information before moving into interface design.
                     </p>
                     <p>
-                      I organise the pages and user flows first, then design high-fidelity screens and work closely with developers until it is built.
+                      My focus is to create experiences that are practical, intuitive and aligned with the project’s goals.
                     </p>
                   </div>
                   <span className="side-label pm-label"><i /> My methodology</span>
@@ -333,11 +342,12 @@ export default function Home() {
 function PanelCopy() {
   return (
     <div className="panel-copy">
-      <span className="panel-kicker">A UI/UX designer</span>
-      <h2>I design websites, dashboards and booking flows that are clear and easy to use.</h2>
+      <span className="panel-kicker">What I do</span>
+      <h2>Designing digital experiences with clarity and purpose.</h2>
       <p>
-        From the first idea, to the final interface, I focus on creating meaningful
-        websites, products and experiences.
+        I focus on understanding problems, organising information and creating intuitive interfaces.
+        From websites and landing pages to dashboards and digital products, I aim to make every
+        interaction clear, useful and easy to navigate.
       </p>
     </div>
   );
@@ -346,11 +356,15 @@ function PanelCopy() {
 function AboutFace() {
   return (
     <div className="about-face">
-      <span className="eyebrow">The ground I know</span>
+      <span className="eyebrow">Professional experience</span>
       <h2 className="about-lead">
-        Since June 2025 I’ve been the only designer at KBK Business Solutions, taking 10+ websites
-        and 20+ landing pages from brief to developer handoff.
+        UI/UX Designer at KBK Business Solutions Pvt. Ltd., Hyderabad · June 2025 – Present
       </h2>
+      <p>
+        As the primary UI/UX designer, I handle websites, landing pages, dashboards and product
+        interfaces, from wireframes to high-fidelity UI, working with developers to turn business
+        requirements into clear, functional designs. 10+ websites and 20+ landing pages so far.
+      </p>
     </div>
   );
 }

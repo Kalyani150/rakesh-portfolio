@@ -1861,8 +1861,8 @@ a.float-item:hover .float-name { opacity: 1; }
 /* My work: project screens drop into a box and can be grabbed and thrown (same physics as About › Skills) */
 .mywork .drop-box { max-width: 1240px; margin: 0 auto; padding: 0; background: none; }
 .drop-hint { margin: 0 0 14px; font-size: 14px; color: rgba(0,0,0,.55); }
-/* the play area: white, with a clear crimson outline so the box stands out on the white section */
-.drop-stage { height: clamp(480px, 78vh, 760px); border-radius: 22px; background: #fff; border: 2px solid rgba(185,27,76,.45); }
+/* the section stays white; only the play area is warm beige (like "Behind the pixels") with a soft outline */
+.drop-stage { height: clamp(480px, 78vh, 760px); border-radius: 22px; background: #eceae4; border: 1.5px solid rgba(0,0,0,.1); }
 /* each screen has its own size (--s). The physics sets the link transform; the hover zoom lives on the inner .drop-zoom
    (scaling the link itself would also scale its position and push it out of the box) */
 .drop-shot { --s: 1; --grow: calc(1 + .6 / var(--s)); position: absolute; top: 0; left: 0; z-index: 1; visibility: hidden; display: block;
@@ -1985,14 +1985,12 @@ a.float-item:hover .float-name { opacity: 1; }
 .ab2-exp-head h2 { font-size: clamp(30px, 3.2vw, 50px); font-weight: 500; line-height: 1.05; }
 .ab2-exp-list { display: grid; gap: 12px; }
 .ab2-job { display: grid; gap: 6px; padding: clamp(18px, 2vw, 28px); border-radius: 14px; background: #1b1b1f; }
-.ab2-job.now { background: #154a3c; }
+/* first card is no longer green by default: every card turns green only on hover (rule further down) */
 .ab2-job-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
 .ab2-pill { padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.1); font-size: 11px; font-weight: 600; white-space: nowrap; }
-.ab2-job.now .ab2-pill { background: var(--lime); color: var(--ink); }
 .ab2-job-top small { font-size: 11px; color: rgba(255,255,255,.45); }
 .ab2-job h3 { font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; }
 .ab2-job b { font-size: 13px; font-weight: 600; color: var(--orange); }
-.ab2-job.now b { color: var(--lime); }
 .ab2-job p { margin-top: 4px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.6); max-width: 44em; }
 
 /* currently learning */
@@ -2133,3 +2131,84 @@ a.float-item:hover .float-name { opacity: 1; }
 /* computers: no three-dot menu button in the navbar (the download button sits beside "Contact me");
    phones keep it, because the nav links are hidden there and it is the only way to open the menu */
 @media (min-width: 901px) { .az-nav .az-burger { display: none; } }
+
+/* ---- One vertical rhythm for every page: each content section gets the same space above and below.
+   When two sections in a row share a background, the second has no top space, so the gap stays one step.
+   Heroes (top space clears the navbar), the pinned Home animations and the footer keep their own spacing. */
+:root { --sec-y: clamp(72px, 12vh, 120px); }
+
+/* Home */
+.home .services { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+.home .mywork { padding-top: var(--sec-y); padding-bottom: calc(var(--sec-y) - 3vh); } /* the pinned Key phases card adds 3vh above itself */
+.home .hs section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+
+/* About (How I work continues Story, and the contact card continues Learning, on the same white: no top space) */
+.ab2 section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+.ab2 .ab2-hero { padding-bottom: 0; }
+.ab2 .ab2-how, .ab2 .ab2-cta { padding-top: 0; }
+
+/* How I work */
+.az .sx-wrap { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+.az .sx-wrap + .sx-wrap { padding-top: 0; }
+.az .sx-work { margin-top: 0; padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+.az .sx-outro { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+
+/* Projects (case studies sit on the same dark background as the heading: no top space) */
+.pjs .pjs-hero { padding-bottom: var(--sec-y); }
+.pjs-cases { padding-top: 0; padding-bottom: var(--sec-y); }
+.pjs-more { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+.pjs-cta { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+
+/* Contact */
+.contact-body { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+
+/* ---- Home › My work: heading content inside one card, screens pile up underneath (like the reference) ---- */
+.home .mywork .mw-card { --pad: clamp(22px, 3vw, 44px); position: relative; overflow: hidden; padding: var(--pad) var(--pad) 0;
+  border-radius: 24px; border: 1.5px solid rgba(185,27,76,.45); background: linear-gradient(180deg, #fff7f6 0%, #fdeeee 100%); }
+.mw-blob { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(2px); }
+.mw-blob.a { width: clamp(180px, 22vw, 320px); aspect-ratio: 1; right: -6%; top: -18%; background: radial-gradient(circle, rgba(255,182,193,.55), transparent 70%); }
+.mw-blob.b { width: clamp(160px, 18vw, 260px); aspect-ratio: 1; left: -5%; bottom: 8%; background: radial-gradient(circle, rgba(255,170,190,.45), transparent 70%); }
+.home .mywork .mw-head { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: end; margin: 0; }
+.mw-left { display: grid; gap: clamp(14px, 2vh, 22px); justify-items: start; }
+.mw-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 99px; border: 1.5px solid #b91b4c; color: #b91b4c; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.6); }
+.mw-pill i { display: grid; grid-template-columns: repeat(2, 4px); gap: 2px; }
+.mw-pill b { width: 4px; height: 4px; border-radius: 1px; background: currentColor; }
+.home .mywork .mw-title { margin: 0; max-width: none; font-size: clamp(28px, 3.3vw, 52px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; color: #2a0f1c; }
+.mw-title em { display: block; font-style: normal; color: #b91b4c; }
+.mw-right { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); padding-left: clamp(16px, 2vw, 28px); border-left: 1.5px solid rgba(42,15,28,.25); }
+.home .mywork .mw-sub { margin: 0; flex: 1; justify-self: auto; max-width: 26em; font-size: clamp(13px, 1vw, 15px); line-height: 1.5; color: rgba(42,15,28,.7); }
+.mw-all { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: #4a1527; color: #fff; font-size: 14px; font-weight: 600; transition: transform .25s ease, background .25s ease; }
+.mw-all:hover { transform: translateY(-2px); background: #b91b4c; }
+.mw-all span { transition: transform .25s ease; }
+.mw-all:hover span { transform: translateX(3px); }
+.mw-hint { position: relative; z-index: 1; margin: clamp(14px, 2vh, 20px) 0 0; font-size: 13px; color: rgba(42,15,28,.5); }
+/* the play area is the lower part of the card: no box of its own, reaching the card's edges */
+.home .mywork .drop-box { position: relative; z-index: 1; margin: 0 calc(-1 * var(--pad)) 16px; }
+.home .mywork .drop-stage { height: clamp(340px, 50vh, 500px); background: none; border: 0; border-radius: 0; }
+@media (max-width: 900px) {
+  .home .mywork .mw-head { grid-template-columns: minmax(0, 1fr); }
+  .mw-right { flex-wrap: wrap; }
+}
+
+/* ---- brief content pass ---- */
+/* areas of focus: category name with what it covers underneath */
+.svc-txt { display: grid; gap: 8px; }
+.svc-txt small { font-family: var(--body, inherit); font-size: clamp(13px, 1vw, 16px); font-weight: 400; letter-spacing: 0; line-height: 1.4; opacity: .72; }
+/* selected works: category under the project name on hover */
+.drop-name small { display: block; font-size: .82em; font-weight: 500; opacity: .7; }
+/* journey: stage title above each year's text */
+.hs-year-title { display: block; margin-bottom: 6px; color: #fff; font-size: 1.1em; }
+.hs-year p { max-width: 20em; }
+@media (max-width: 899px) {
+  .hero-tag { max-width: 64vw; }
+  .hero-tag br { display: none; }
+}
+@media (max-width: 600px) {
+  .home .mywork .mw-right { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+/* about › experience: hovering a card gives it the same highlight as the first (current) one */
+.ab2-job { transition: background-color .3s ease; }
+.ab2-job .ab2-pill, .ab2-job b { transition: background-color .3s ease, color .3s ease; }
+.ab2-job:hover { background: #154a3c; }
+.ab2-job:hover .ab2-pill { background: var(--lime); color: var(--ink); }
+.ab2-job:hover b { color: var(--lime); }

@@ -11,6 +11,7 @@ export const PROFILE = {
   resume: "",
   socials: [
     // The footer icons link to these; an icon with no entry here is not shown. The label must match the icon name.
+    { label: "Instagram", href: "https://www.instagram.com/hello.imrakesh/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rakeshparvathneni" },
     { label: "Behance", href: "https://www.behance.net/rakeshparvath26" },
   ],
@@ -73,7 +74,7 @@ export const TOOLS = [
 ];
 
 // "Currently learning" chips on the About page.
-export const LEARNING = ["Prototyping in Figma", "UX research basics", "Motion & video editing"];
+export const LEARNING = ["Prototyping in Figma", "UX research basics"];
 
 // About › My story. Fill in "reason" with your own words (one or two sentences) and it appears
 // between the two paragraphs. Put a photo in website/public and set photo to e.g. "/rakesh.jpg".

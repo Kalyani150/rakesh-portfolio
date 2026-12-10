@@ -8,9 +8,9 @@ import { useResume, ResumeLink } from "../services/resume.jsx";
 gsap.registerPlugin(ScrollTrigger);
 
 const JOURNEY = [
-  ["2023", "Explored UI/UX design and built a strong foundation."],
-  ["2024", "Worked on real-world projects across web and product."],
-  ["2025", "Joined KBK Business Solutions and designed multiple digital experiences."],
+  ["2023", "The beginning", "Started learning UI/UX design and building a foundation in user interfaces, visual design and user experience principles."],
+  ["2024", "Learning through practice", "Improved my design skills through practice, design explorations and working on different website and interface concepts."],
+  ["2025", "Professional experience", "Joined KBK Business Solutions Pvt. Ltd. in June 2025 as a UI/UX Designer and began working on real-world website, landing page and dashboard projects."],
 ];
 
 // One collage card showing a real project screenshot, with its name on hover.
@@ -60,8 +60,8 @@ export default function HomeStory({ projects = [] }) {
       <section className="hs-pixels">
         <div className="hs-pixels-copy hs-rise">
           <span className="hs-eyebrow">Behind the pixels</span>
-          <h2>A peek into how the designs come to life.</h2>
-          <p>From early structure to final UI, here’s a glimpse of the design process and explorations.</p>
+          <h2>A closer look at the details behind the designs.</h2>
+          <p>Explore selected screens, layout explorations and interface details from the digital experiences I’ve worked on.</p>
         </div>
         {/* overlapping collage: orange block, dashboard screen, wireframe and style card */}
         <div className="hs-panels hs-collage" aria-hidden="true">
@@ -109,10 +109,10 @@ export default function HomeStory({ projects = [] }) {
         </div>
         <div className="hs-years">
           <div className="hs-years-line" aria-hidden="true"><i /></div>
-          {JOURNEY.map(([year, text], i) => (
+          {JOURNEY.map(([year, title, text], i) => (
             <div key={year} className={"hs-year" + (i === JOURNEY.length - 1 ? " now" : "")}>
               <span className="hs-year-pill">{year}</span>
-              <p>{text}</p>
+              <p><b className="hs-year-title">{title}</b>{text}</p>
             </div>
           ))}
         </div>
@@ -123,10 +123,10 @@ export default function HomeStory({ projects = [] }) {
         <span className="hs-arc" aria-hidden="true" />
         <div className="hs-cta-copy hs-rise">
           <span className="hs-eyebrow">Let’s work together</span>
-          <h2>Have a project in mind?<br />Let’s make it happen.</h2>
-          <p>I’m always open to new opportunities, freelance projects and meaningful collaborations.</p>
+          <h2>Have a project or<br />opportunity in mind?</h2>
+          <p>I’m open to connecting with teams, exploring new opportunities and working on meaningful digital experiences.</p>
           <div className="hs-cta-btns">
-            <Link className="lime-btn" to="/contact">Let’s Talk ↗</Link>
+            <Link className="lime-btn" to="/contact">Let’s Talk</Link>
             {resume && (
               <ResumeLink resume={resume} className="hs-ghost">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
