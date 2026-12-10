@@ -42,7 +42,6 @@ export default function Services() {
       // ---------------- loader: star draws itself, colour shifts, panel lifts away ----------------
       gsap.set(".sx-hero h1 .line > span", { yPercent: 115 });
       gsap.set(".sx-hero .az-hero-sub > *", { opacity: 0, y: 24 });
-      gsap.set(".az-card-eye", { scale: 0 });
       gsap.set(".az-nav", { opacity: 0, y: -20 });
 
       playLoaderStar(gsap.timeline({ delay: 0.2 }))
@@ -52,26 +51,16 @@ export default function Services() {
         .to(".sx-hero h1 .line > span", { yPercent: 0, duration: 1.2, stagger: 0.12, ease: "power4.out" }, 3.0)
         .to(".sx-hero .az-hero-sub > *", { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" }, 3.4)
         .to(".az-nav", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.4)
-        .to(".az-card-eye", { scale: 1, duration: 0.7, ease: "back.out(1.8)" }, 3.6)
         .set(".az-loader", { display: "none" });
 
-      // the box grows to full screen as you scroll, and the eye shrinks away
+      // the box grows to full screen as you scroll
       const grow = { trigger: ".sx-hero", start: "top top", end: "bottom 30%", scrub: true };
       gsap.to(".sx-hero", { paddingTop: 0, paddingLeft: 0, paddingRight: 0, paddingBottom: 0, ease: "none", scrollTrigger: { ...grow } });
       gsap.to(".sx-hero .az-hero-card", { borderRadius: 0, ease: "none", scrollTrigger: { ...grow } });
       gsap.to(".sx-hero .az-hero-card-in", { yPercent: -10, opacity: 0.35, ease: "none", scrollTrigger: { ...grow, end: "bottom top" } });
-      gsap.fromTo(".sx-hero .az-card-eye svg", { opacity: 1 }, { opacity: 0, ease: "none", scrollTrigger: { ...grow, end: "bottom 40%" } });
 
-      // ---------------- nav: links fade out, round menu button appears after the hero ----------------
-      ScrollTrigger.create({
-        start: () => window.innerHeight * 0.6,
-        end: "max",
-        onToggle: (self) => {
-          gsap.to(".az-links", { opacity: self.isActive ? 0 : 1, y: self.isActive ? -10 : 0, duration: 0.35, pointerEvents: self.isActive ? "none" : "auto" });
-          gsap.to(".az-burger", { scale: self.isActive ? 1 : 0, duration: 0.4, ease: "back.out(1.8)" });
-        },
-      });
-      gsap.set(".az-burger", { scale: 0 });
+      // nav: the links stay in place while scrolling (no floating round menu button on desktop;
+      // on phones, where the links are hidden, the menu button is always shown instead)
 
       // ---------------- cards and headings rise in as they reach the screen ----------------
       gsap.utils.toArray(".sx-rise").forEach((el) => {
@@ -92,7 +81,7 @@ export default function Services() {
   }, []);
 
   return (
-    <div ref={root} className="az">
+    <div ref={root} className="az sx-page">
       {/* loader */}
       <Loader />
 

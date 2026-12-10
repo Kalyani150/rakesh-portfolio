@@ -1,18 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import AzFooter from "../components/AzFooter.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
-import ProjectCard from "../components/ProjectCard.jsx";
 import { listProjects } from "../services/projects";
 import { firebaseReady } from "../firebase";
-import { FALLBACK_PROJECTS } from "../content";
+import { FALLBACK_PROJECTS, PROFILE } from "../content";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion =
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const pad = (n) => String(n).padStart(2, "0");
 
 export default function Projects() {
   const root = useRef(null);
@@ -59,10 +62,10 @@ export default function Projects() {
   useEffect(() => {
     if (reduceMotion || status === "loading") return;
     const ctx = gsap.context(() => {
-      gsap.utils.toArray(".pjs-grid .card").forEach((card) => {
-        gsap.from(card, {
+      gsap.utils.toArray(".pjs-rise").forEach((el) => {
+        gsap.from(el, {
           y: 50, opacity: 0, duration: 0.7, ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 92%" },
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
         });
       });
     }, root);
@@ -71,34 +74,101 @@ export default function Projects() {
   }, [status]);
 
   const list = status === "ready" ? projects : FALLBACK_PROJECTS;
-  const groups = [
-    ["Case studies", list.filter((p) => p.group === "case")],
-    ["More work", list.filter((p) => p.group !== "case")],
-  ].filter(([, rows]) => rows.length);
+  const cases = list.filter((p) => p.group === "case");
+  const more = list.filter((p) => p.group !== "case");
+  const lede = cases.length
+    ? `${WORDS[cases.length] || cases.length} in-depth case stud${cases.length === 1 ? "y" : "ies"}, plus more client work from my time at KBK Business Solutions.`
+    : "Client work from my time at KBK Business Solutions.";
 
   return (
     <div ref={root} className="home pj-page pjs">
       <AzNav current="/projects" />
       <section className="pjs-hero">
-        <span className="eyebrow">Projects</span>
         <h1>
           <span className="line"><span>Selected work</span></span>
         </h1>
-        <p className="lede">Selected case studies and client work.</p>
+        <p className="lede">{lede}</p>
       </section>
-      <section className="pjs-body">
-        {status === "loading" && <p className="muted">Loading projects…</p>}
-        {status !== "loading" &&
-          groups.map(([name, rows]) => (
-            <div key={name} className="pjs-group">
-              <h2 className="pjs-group-title">{name}</h2>
-              <div className="grid pjs-grid">
-                {rows.map((p) => <ProjectCard key={p.id} project={p} />)}
-              </div>
-            </div>
-          ))}
+
+      {status === "loading" && <p className="pjs-loading">Loading projects…</p>}
+
+      {status !== "loading" && cases.length > 0 && (
+        <section className="pjs-cases">
+          <div className="pjs-head">
+            <h2>Case studies</h2>
+            <span>{pad(cases.length)}</span>
+          </div>
+          <div className="pjs-case-grid">
+            {cases.map((p) => <CaseCard key={p.id} p={p} />)}
+          </div>
+        </section>
+      )}
+
+      {status !== "loading" && more.length > 0 && (
+        <section className="pjs-more">
+          <div className="pjs-head">
+            <h2>More client work</h2>
+            <span>{pad(more.length)}</span>
+          </div>
+          <div className="pjs-more-grid">
+            {more.map((p) => <MoreCard key={p.id} p={p} />)}
+          </div>
+        </section>
+      )}
+
+      <section className="pjs-cta">
+        <div className="pjs-cta-card pjs-rise">
+          <h2>Like what you see?</h2>
+          <p>I’m open to full-time UI/UX roles in Hyderabad or remote.</p>
+          <div className="pjs-cta-btns">
+            {PROFILE.resume && <a className="pjs-btn lime" href={PROFILE.resume} download>Download resume</a>}
+            <Link className="pjs-btn dark" to="/contact">Contact me</Link>
+          </div>
+        </div>
       </section>
+
       <AzFooter />
     </div>
+  );
+}
+
+// Thumbnail: the project screen on its colour, or just the colour when there is no usable screen.
+function Thumb({ p, className }) {
+  return (
+    <span className={className} style={{ background: p.tone || "#1c1c20" }}>
+      {p.imageUrl && <img src={p.imageUrl} alt="" loading="lazy" />}
+    </span>
+  );
+}
+
+// Big two-column card for a case study: image, tag + kind chips, title, blurb, "Read case study".
+function CaseCard({ p }) {
+  const accent = p.accent || "#bdff00";
+  return (
+    <Link className="pjs-case pjs-rise" to={`/project/${p.id}`} state={{ project: p }} style={{ "--accent": accent }}>
+      <Thumb p={p} className="pjs-case-img" />
+      <span className="pjs-case-body">
+        <span className="pjs-chips">
+          {(p.tag || p.category) && <span className="pjs-tag">{p.tag || p.category}</span>}
+          {p.kind && <span className="pjs-kind">{p.kind}</span>}
+        </span>
+        <span className="pjs-case-title">{p.title}</span>
+        {(p.blurb || p.description) && <span className="pjs-case-text">{p.blurb || p.description}</span>}
+        <span className="pjs-read">Read case study <i aria-hidden="true">→</i></span>
+      </span>
+    </Link>
+  );
+}
+
+// Smaller three-column card for the rest of the client work.
+function MoreCard({ p }) {
+  return (
+    <Link className="pjs-mcard pjs-rise" to={`/project/${p.id}`} state={{ project: p }}>
+      <Thumb p={p} className="pjs-mcard-img" />
+      {(p.tag || p.category) && <span className="pjs-mtag">{p.tag || p.category}</span>}
+      <span className="pjs-mtitle">{p.title}</span>
+      {(p.blurb || p.description) && <span className="pjs-mtext">{p.blurb || p.description}</span>}
+      <span className="pjs-view">View project <i aria-hidden="true">→</i></span>
+    </Link>
   );
 }

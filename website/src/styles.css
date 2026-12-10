@@ -1861,12 +1861,8 @@ a.float-item:hover .float-name { opacity: 1; }
 /* My work: project screens drop into a box and can be grabbed and thrown (same physics as About › Skills) */
 .mywork .drop-box { max-width: 1240px; margin: 0 auto; padding: 0; background: none; }
 .drop-hint { margin: 0 0 14px; font-size: 14px; color: rgba(0,0,0,.55); }
-/* the play area: a dark stage with a soft crimson/orange glow and a faint dot grid, so the screens stand out */
-.drop-stage { height: clamp(480px, 78vh, 760px); border-radius: 22px; background-color: #121214;
-  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px),
-    radial-gradient(ellipse 60% 55% at 78% 95%, rgba(255,102,32,.28), transparent 70%),
-    radial-gradient(ellipse 55% 60% at 15% 100%, rgba(185,27,76,.38), transparent 70%);
-  background-size: 22px 22px, 100% 100%, 100% 100%; border: 0; box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
+/* the play area: a soft blush / peach stage, plain, so the screens stand out */
+.drop-stage { height: clamp(480px, 78vh, 760px); border-radius: 22px; background: #fdeee6; border: 1px solid rgba(185,27,76,.08); }
 /* each screen has its own size (--s). The physics sets the link transform; the hover zoom lives on the inner .drop-zoom
    (scaling the link itself would also scale its position and push it out of the box) */
 .drop-shot { --s: 1; --grow: calc(1 + .6 / var(--s)); position: absolute; top: 0; left: 0; z-index: 1; visibility: hidden; display: block;
@@ -1879,8 +1875,8 @@ a.float-item:hover .float-name { opacity: 1; }
 .drop-shot:hover, .drop-shot:focus-visible { z-index: 5; outline: none; }
 .drop-shot:hover .drop-zoom, .drop-shot:focus-visible .drop-zoom { scale: var(--grow); }
 /* project name: plain text above the screen, shown on hover (font divided by the grow so it reads ~14px) */
-.drop-name { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 4px; color: #fff;
-  font-size: calc(14px / var(--grow)); text-shadow: 0 1px 6px rgba(0,0,0,.6); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none;
+.drop-name { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 4px; color: #3a0e1d;
+  font-size: calc(14px / var(--grow)); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none;
   opacity: 0; transition: opacity .25s; }
 .drop-shot:hover .drop-name, .drop-shot:focus-visible .drop-name { opacity: 1; }
 .drop-stage.still .drop-shot { position: relative; visibility: visible; }
@@ -2040,3 +2036,93 @@ a.float-item:hover .float-name { opacity: 1; }
 .ab2-stat { min-height: clamp(220px, 19vw, 290px); }
 .ab2-pr { min-height: clamp(200px, 17vw, 250px); }
 .ab2-loc { min-height: 130px; }
+
+/* ---- Home: every section lines up under the logo ----
+   --edge is the logo inset in the nav; text sections start at it, cards start at it and
+   pad their content by --pad, so all left (and right) edges share one line down the page. */
+.home { --edge: clamp(18px, 4vw, 56px); --pad: clamp(22px, 4vw, 56px); }
+.home .az-pixel, .home .hero-tag { left: var(--edge); }
+.home .cube-pos { width: calc(100vw - 2 * var(--edge)); }
+.home .intro-panel { padding-left: calc(var(--edge) + var(--pad)); }
+.home .face { padding-left: var(--pad); }
+.home .services { padding-left: var(--edge); padding-right: var(--edge); }
+.home .mywork { padding-left: var(--edge); padding-right: var(--edge); }
+.home .mywork .drop-box { max-width: none; }
+.home .process-card { width: calc(100vw - 2 * var(--edge)); padding-left: var(--pad); padding-right: var(--pad); }
+.home .pm-top, .home .process-card .pk-head { padding-left: 0; }
+.home .hs section { padding-left: var(--edge); padding-right: var(--edge); }
+/* footer sides use the same edge as the logo, so it lines up with every section above */
+.rf { padding-left: clamp(18px, 4vw, 56px); padding-right: clamp(18px, 4vw, 56px); }
+/* About: every section lines up under the logo (same inset as the nav logo) */
+.ab2 section { padding-left: clamp(18px, 4vw, 56px); padding-right: clamp(18px, 4vw, 56px); }
+/* "Who I am" keeps its narrower cards, but starts on the logo line instead of being centred */
+.ab2 .ab2-who > * { margin-left: 0; margin-right: 0; }
+/* How I work: every section lines up under the logo (same inset as the nav logo) */
+.az { --edge: clamp(18px, 4vw, 56px); }
+.az .sx-hero { padding-left: var(--edge); padding-right: var(--edge); }
+.az .sx-wrap { width: auto; margin: 0; padding-left: var(--edge); padding-right: var(--edge); }
+.az .sx-work { padding-left: var(--edge); padding-right: var(--edge); justify-items: start; }
+.az .sx-work .sx-stack { width: 100%; }
+.az .sx-work .sx-btn { justify-self: start; }
+.az .sx-outro { padding-left: var(--edge); padding-right: var(--edge); }
+/* How I work: no floating round menu button on desktop (the nav links stay visible) */
+@media (min-width: 901px) { .sx-page .az-burger { display: none; } }
+/* Projects: heading and project grid line up under the logo (no centred 1200px column) */
+.pjs-hero, .pjs-body { max-width: none; margin: 0; padding-left: clamp(18px, 4vw, 56px); padding-right: clamp(18px, 4vw, 56px); }
+
+/* ---- Projects page (dark): hero, case-study cards, more client work, crimson call to action ---- */
+.pjs { --edge: clamp(18px, 4vw, 56px); background: #0b0b0b; color: #f3f1ea; }
+.pjs .pjs-hero { padding: clamp(120px, 18vh, 170px) var(--edge) clamp(48px, 9vh, 90px); }
+.pjs .pjs-hero h1 { font-size: clamp(48px, 8.4vw, 130px); font-weight: 700; letter-spacing: -0.04em; line-height: .95; margin: 0 0 clamp(20px, 3vh, 32px); }
+.pjs .pjs-hero .lede { max-width: 30em; font-size: clamp(15px, 1.3vw, 19px); line-height: 1.45; color: rgba(243,241,234,.7); opacity: 1; }
+.pjs-loading { padding: 0 var(--edge) 80px; color: rgba(243,241,234,.6); }
+
+.pjs-cases, .pjs-more { padding: 0 var(--edge) clamp(70px, 12vh, 120px); }
+.pjs-more { background: #121212; padding-top: clamp(70px, 12vh, 120px); }
+.pjs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: clamp(20px, 3vh, 30px); }
+.pjs-head h2 { margin: 0; font-size: clamp(24px, 2.5vw, 38px); font-weight: 500; letter-spacing: -0.01em; }
+.pjs-head span { font-size: 13px; color: rgba(243,241,234,.5); font-variant-numeric: tabular-nums; }
+
+/* case studies: two big cards per row */
+.pjs-case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.pjs-case { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #171717; border: 1px solid rgba(255,255,255,.08); color: inherit; transition: transform .4s ease, border-color .4s ease; }
+.pjs-case:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.pjs-case-img { position: relative; display: block; aspect-ratio: 16 / 11; overflow: hidden; }
+.pjs-case-img img, .pjs-mcard-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .7s ease; }
+.pjs-case:hover .pjs-case-img img, .pjs-mcard:hover .pjs-mcard-img img { transform: scale(1.04); }
+.pjs-case-body { display: grid; gap: 14px; justify-items: start; padding: clamp(18px, 2vw, 26px) clamp(18px, 2.2vw, 28px) clamp(22px, 2.4vw, 30px); }
+.pjs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pjs-tag { padding: 6px 11px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.pjs-kind { padding: 6px 11px; border-radius: 99px; background: rgba(255,255,255,.08); color: rgba(243,241,234,.8); font-size: 11px; font-weight: 500; }
+.pjs-case-title { font-size: clamp(24px, 2.3vw, 34px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
+.pjs-case-text { max-width: 34em; font-size: clamp(13px, 1vw, 15px); line-height: 1.55; color: rgba(243,241,234,.65); }
+.pjs-read { display: inline-flex; gap: 8px; align-items: center; color: var(--accent); font-size: 13px; font-weight: 600; }
+.pjs-read i, .pjs-view i { font-style: normal; transition: transform .3s ease; }
+.pjs-case:hover .pjs-read i, .pjs-mcard:hover .pjs-view i { transform: translateX(4px); }
+
+/* more client work: three smaller cards per row */
+.pjs-more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vh, 40px) clamp(14px, 1.6vw, 22px); }
+.pjs-mcard { display: grid; gap: 8px; align-content: start; justify-items: start; color: inherit; }
+.pjs-mcard-img { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; margin-bottom: 8px; transition: transform .4s ease; }
+.pjs-mcard:hover .pjs-mcard-img { transform: translateY(-4px); }
+.pjs-mtag { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ff6620; }
+.pjs-mtitle { font-size: clamp(17px, 1.4vw, 21px); font-weight: 600; }
+.pjs-mtext { max-width: 30em; font-size: 13px; line-height: 1.5; color: rgba(243,241,234,.6); }
+.pjs-view { display: inline-flex; gap: 6px; align-items: center; margin-top: 4px; font-size: 13px; font-weight: 600; }
+
+/* call to action */
+.pjs-cta { padding: clamp(28px, 4vh, 40px) var(--edge) clamp(60px, 10vh, 100px); background: #0b0b0b; }
+.pjs-cta-card { display: grid; gap: 18px; justify-items: start; padding: clamp(40px, 7vw, 90px) clamp(24px, 5vw, 64px); border-radius: clamp(18px, 2vw, 26px); background: #b91b4c; color: #fff; }
+.pjs-cta-card h2 { margin: 0; font-size: clamp(34px, 4.6vw, 70px); font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+.pjs-cta-card p { margin: 0; font-size: clamp(14px, 1.2vw, 17px); color: rgba(255,255,255,.85); }
+.pjs-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.pjs-btn { display: inline-flex; align-items: center; padding: 14px 24px; border-radius: 99px; font-size: 14px; font-weight: 600; transition: transform .3s ease; }
+.pjs-btn:hover { transform: translateY(-2px); }
+.pjs-btn.lime { background: #bdff00; color: #0b0b0b; }
+.pjs-btn.dark { background: #0b0b0b; color: #fff; }
+
+@media (max-width: 900px) {
+  .pjs-case-grid { grid-template-columns: minmax(0, 1fr); }
+  .pjs-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .pjs-more-grid { grid-template-columns: minmax(0, 1fr); } }

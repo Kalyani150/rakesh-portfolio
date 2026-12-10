@@ -106,20 +106,37 @@ export const FALLBACK_PROJECTS = [
 //   hidden: true      → not shown anywhere on the site
 //   hideCover: true   → the cover image is not shown (it is not a screen of the work)
 //   group             → "case" (Case studies) or "more" (More work) on the Projects page
+// Projects page card details (used only on the Projects page):
+//   tag    → small label (e.g. "Booking platform")      kind   → "Client project" / "Personal project"
+//   blurb  → one-line card description                    tone   → colour behind / instead of the image
+//   accent → colour of the tag outline and "Read case study" link (case studies)
 export const PROJECT_FIXES = {
-  Snfk6vU72iTKOe9xMrza: { title: "Siddha Theertham", group: "case" },
-  bo8HRf0YRws9YTaMqLOL: { title: "WCC Cricket Platform", group: "case", hideCover: true },
-  APJg3obKGti2szzTpYCs: { title: "Manse", category: "NGO Website · UI/UX Design", group: "case" },
-  otj72XhpLbEqyaKNybyZ: { title: "Beauty Bay", category: "Salon, Academy & Franchise · UI/UX Design", group: "case" },
+  Snfk6vU72iTKOe9xMrza: {
+    title: "Siddha Theertham", group: "case", tag: "Booking platform", kind: "Personal project", tone: "#3d0f0a", accent: "#bdff00",
+    blurb: "Pandit booking, a pooja-items shop and an admin dashboard in one platform.",
+  },
+  bo8HRf0YRws9YTaMqLOL: {
+    title: "WCC Cricket Platform", group: "case", hideCover: true, tag: "Sports platform", kind: "Client project", tone: "#13205a", accent: "#ff6620",
+    blurb: "A 14+ page cricket website with Admin and Super Admin dashboards.",
+  },
+  APJg3obKGti2szzTpYCs: {
+    title: "Manse", category: "NGO Website · UI/UX Design", group: "case", tag: "Nonprofit website", kind: "Client project", tone: "#5b2a8a", accent: "#ff4d8d",
+    blurb: "A 20+ page mental health nonprofit site with clear paths to support and donations.",
+  },
+  otj72XhpLbEqyaKNybyZ: {
+    title: "Beauty Bay", category: "Salon, Academy & Franchise · UI/UX Design", group: "case", tag: "Salon, academy & franchise", kind: "Client project", tone: "#1c1814", accent: "#bdff00",
+    blurb: "One luxury brand across salon, academy, franchise and shop websites.",
+  },
   Jy7QXi1Ru8XNlt50eyvZ: {
     title: "Online DB Extractor",
     description: "SaaS website, user dashboard and admin panel for an email extraction tool.",
-    group: "more",
+    group: "more", tag: "SaaS product", tone: "#131040",
+    blurb: "Marketing site, user dashboard and admin panel for an email extraction tool.",
   },
-  dLOY7rIQEzhez30wDLg9: { title: "SNL (Sudelettra Nigeria)", group: "more" },
-  "5POThKFbC7SrfhaV28du": { title: "RainirSoft Consulting", group: "more", hideCover: true },
-  JGeVbaO8oBZHfgcSzW2z: { title: "InNout", group: "more" },
-  HvkBR0UQXKlzbjEFM3Qa: { title: "KBK Business Solutions", group: "more" },
+  dLOY7rIQEzhez30wDLg9: { title: "SNL (Sudelettra Nigeria)", group: "more", tag: "Corporate website", tone: "#b0161c", blurb: "A 20+ page website for an oil and gas engineering company." },
+  "5POThKFbC7SrfhaV28du": { title: "RainirSoft Consulting", group: "more", hideCover: true, tag: "Business website", tone: "#1e3a8a", blurb: "A staffing and consulting website, refined through client feedback rounds." },
+  JGeVbaO8oBZHfgcSzW2z: { title: "InNout", group: "more", tag: "Website + dashboard", tone: "#8c1a1a", blurb: "A product website and an enquiries dashboard for an ingredients supplier." },
+  HvkBR0UQXKlzbjEFM3Qa: { title: "KBK Business Solutions", group: "more", tag: "Corporate website", tone: "#10285e", blurb: "The company portfolio website, live at kbkportfolio.com." },
   hWut7DDSVYcTbZ7xuEhW: { hidden: true }, // Bhavy's Kitchen: not ready yet
   xdHMWEBjsTh42WZmrRbA: { hidden: true, hideCover: true }, // Harihara Kshethram: not reviewed yet
   SBQaieX6KCqIcFCN5IYB: { hidden: true }, // test entry

@@ -34,6 +34,9 @@ const PHASES = [
 ];
 
 
+// left/right page edge shared by every Home section: same inset as the logo in the nav (clamp(18px, 4vw, 56px))
+const edgePx = () => Math.min(56, Math.max(18, window.innerWidth * 0.04));
+
 const reduceMotion =
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -128,6 +131,7 @@ export default function Home() {
           end: "+=300%",
           pin: ".intro-stage",
           scrub: 0.6,
+          invalidateOnRefresh: true,
         },
       });
       intro
@@ -136,7 +140,7 @@ export default function Home() {
         .to(".intro-stage", { backgroundColor: PAPER, duration: 0.001 }, 1)
         .to(".corr", { autoAlpha: 0, duration: 0.5 }, 1)
         .fromTo(".panel-copy", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 1)
-        .to(".intro-panel", { clipPath: "inset(6vh 5vw 6vh 5vw round 28px)", duration: 0.8 }, 1.4)
+        .to(".intro-panel", { clipPath: () => `inset(6vh ${edgePx()}px 6vh ${edgePx()}px round 28px)`, duration: 0.8 }, 1.4)
         .to(".device", { autoAlpha: 1, duration: 0.4 }, 1.8)
         // swap the flat panel for the identical front face of the 3D cube
         .set(".intro-panel", { autoAlpha: 0 }, 2.5)
