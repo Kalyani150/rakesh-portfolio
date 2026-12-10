@@ -1861,8 +1861,8 @@ a.float-item:hover .float-name { opacity: 1; }
 /* My work: project screens drop into a box and can be grabbed and thrown (same physics as About › Skills) */
 .mywork .drop-box { max-width: 1240px; margin: 0 auto; padding: 0; background: none; }
 .drop-hint { margin: 0 0 14px; font-size: 14px; color: rgba(0,0,0,.55); }
-/* the play area: a soft blush / peach stage, plain, so the screens stand out */
-.drop-stage { height: clamp(480px, 78vh, 760px); border-radius: 22px; background: #fdeee6; border: 1px solid rgba(185,27,76,.08); }
+/* the play area: white, with a clear crimson outline so the box stands out on the white section */
+.drop-stage { height: clamp(480px, 78vh, 760px); border-radius: 22px; background: #fff; border: 2px solid rgba(185,27,76,.45); }
 /* each screen has its own size (--s). The physics sets the link transform; the hover zoom lives on the inner .drop-zoom
    (scaling the link itself would also scale its position and push it out of the box) */
 .drop-shot { --s: 1; --grow: calc(1 + .6 / var(--s)); position: absolute; top: 0; left: 0; z-index: 1; visibility: hidden; display: block;
@@ -2055,8 +2055,8 @@ a.float-item:hover .float-name { opacity: 1; }
 .rf { padding-left: clamp(18px, 4vw, 56px); padding-right: clamp(18px, 4vw, 56px); }
 /* About: every section lines up under the logo (same inset as the nav logo) */
 .ab2 section { padding-left: clamp(18px, 4vw, 56px); padding-right: clamp(18px, 4vw, 56px); }
-/* "Who I am" keeps its narrower cards, but starts on the logo line instead of being centred */
-.ab2 .ab2-who > * { margin-left: 0; margin-right: 0; }
+/* "Who I am" cards fill the full width between the logo line and the right edge (no narrow 1080px column) */
+.ab2 .ab2-who > * { max-width: none; margin-left: 0; margin-right: 0; }
 /* How I work: every section lines up under the logo (same inset as the nav logo) */
 .az { --edge: clamp(18px, 4vw, 56px); }
 .az .sx-hero { padding-left: var(--edge); padding-right: var(--edge); }
@@ -2126,3 +2126,10 @@ a.float-item:hover .float-name { opacity: 1; }
   .pjs-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) { .pjs-more-grid { grid-template-columns: minmax(0, 1fr); } }
+/* round download-resume button beside the three-dot menu button (same size and look) */
+.az-dl { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--accent, #b91b4c); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.15); transition: transform .25s ease; }
+.az-dl:hover { transform: translateY(-2px); }
+.az-dl svg { width: 20px; height: 20px; }
+/* computers: no three-dot menu button in the navbar (the download button sits beside "Contact me");
+   phones keep it, because the nav links are hidden there and it is the only way to open the menu */
+@media (min-width: 901px) { .az-nav .az-burger { display: none; } }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { LoaderStar } from "./LoaderStar.jsx";
-import { PROFILE } from "../content";
+import { useResume, ResumeLink } from "../services/resume.jsx";
 
 const NAV = [
   ["Home", "/"],
@@ -28,7 +28,31 @@ export function Logo() {
   );
 }
 
-// Fixed nav: logo + links + "Download resume" (or "Contact me" until a resume is set in content.js); after the hero the links fade and a round menu button appears.
+// Round download button beside "Contact me" (on computers it takes the place of the three-dot menu button).
+// Always shown. It downloads the resume uploaded in the admin dashboard (Resume page); until one is
+// uploaded it opens the Contact page instead, so it never hands out a broken file.
+export function ResumeButton() {
+  const resume = useResume();
+  const icon = (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+    </svg>
+  );
+  if (!resume) {
+    return (
+      <Link className="az-dl" to="/contact" aria-label="Ask for my resume" title="Ask for my resume">
+        {icon}
+      </Link>
+    );
+  }
+  return (
+    <ResumeLink resume={resume} className="az-dl" aria-label="Download resume" title="Download resume">
+      {icon}
+    </ResumeLink>
+  );
+}
+
+// Nav: logo + links + "Contact me" + round download-resume button (phones: round menu button instead of the links).
 export function AzNav({ current = "/" }) {
   const [menu, setMenu] = useState(false);
   return (
@@ -41,9 +65,8 @@ export function AzNav({ current = "/" }) {
               <Link key={to} to={to} className={to === current ? "on" : ""}>{t}</Link>
             ))}
           </nav>
-          {PROFILE.resume
-            ? <a className="az-pill" href={PROFILE.resume} download>Download resume</a>
-            : <Link className="az-pill" to="/contact">Contact me</Link>}
+          <Link className="az-pill" to="/contact">Contact me</Link>
+          <ResumeButton />
           <button className="az-burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
             <i /><i /><i />
           </button>

@@ -7,7 +7,8 @@ import AzFooter from "../components/AzFooter.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
 import { listProjects } from "../services/projects";
 import { firebaseReady } from "../firebase";
-import { FALLBACK_PROJECTS, PROFILE } from "../content";
+import { FALLBACK_PROJECTS } from "../content";
+import { useResume, ResumeLink } from "../services/resume.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,7 @@ const pad = (n) => String(n).padStart(2, "0");
 
 export default function Projects() {
   const root = useRef(null);
+  const resume = useResume();
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | empty | error
 
@@ -121,8 +123,8 @@ export default function Projects() {
           <h2>Like what you see?</h2>
           <p>I’m open to full-time UI/UX roles in Hyderabad or remote.</p>
           <div className="pjs-cta-btns">
-            {PROFILE.resume
-              ? <a className="pjs-btn lime" href={PROFILE.resume} download>Download resume</a>
+            {resume
+              ? <ResumeLink resume={resume} className="pjs-btn lime">Download resume</ResumeLink>
               : <Link className="pjs-btn dark" to="/contact">Contact me</Link>}
           </div>
         </div>

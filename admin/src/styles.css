@@ -209,3 +209,9 @@ button:disabled { cursor: default; }
 .case-fields > summary { cursor: pointer; font-weight: 600; }
 .case-fields[open] > summary { margin-bottom: 14px; }
 .case-fields .stack { display: flex; flex-direction: column; gap: 14px; }
+
+/* Resume page: the uploaded file row */
+.resume-file { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--hair); border-radius: var(--radius); }
+.resume-icon { display: grid; place-items: center; width: 44px; height: 52px; border-radius: 6px; background: #b91b4c; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.resume-meta { display: grid; gap: 2px; flex: 1; min-width: 160px; }
+.resume-meta b { word-break: break-all; }

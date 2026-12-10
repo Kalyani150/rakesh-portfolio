@@ -81,7 +81,6 @@ export default function Home() {
       // ---- loader: star draws itself, colour shifts, panel lifts away; then the name assembles ----
       gsap.set(".hero-tag p", { opacity: 0, y: 24 });
       gsap.set(".az-nav", { opacity: 0, y: -20 });
-      gsap.set(".az-burger", { scale: 0 });
       gsap.set(".corr i", { opacity: 0 });
 
       playLoaderStar(gsap.timeline({ delay: 0.2 }))
@@ -94,15 +93,7 @@ export default function Home() {
         .to(".az-nav", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.4)
         .set(".az-loader", { display: "none" });
 
-      // ---- nav: links fade out and the round menu button appears after the hero ----
-      ScrollTrigger.create({
-        start: () => window.innerHeight * 0.6,
-        end: "max",
-        onToggle: (self) => {
-          gsap.to(".az-links", { opacity: self.isActive ? 0 : 1, y: self.isActive ? -10 : 0, duration: 0.35, pointerEvents: self.isActive ? "none" : "auto" });
-          gsap.to(".az-burger", { scale: self.isActive ? 1 : 0, duration: 0.4, ease: "back.out(1.8)" });
-        },
-      });
+      // nav: not sticky (it scrolls away with the page), so the links and, on phones, the menu button show from the start
 
       // corridor drifts a little as you scroll out of the hero
       gsap.to(".corr", {

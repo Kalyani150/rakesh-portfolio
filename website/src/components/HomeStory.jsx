@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROFILE } from "../content";
+import { useResume, ResumeLink } from "../services/resume.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +25,7 @@ function Shot({ p, cls }) {
 
 export default function HomeStory({ projects = [] }) {
   const root = useRef(null);
+  const resume = useResume();
   // up to three different projects with a screenshot fill the collage cards
   const shots = projects.filter((p) => p.imageUrl).slice(0, 3);
 
@@ -126,11 +127,11 @@ export default function HomeStory({ projects = [] }) {
           <p>I’m always open to new opportunities, freelance projects and meaningful collaborations.</p>
           <div className="hs-cta-btns">
             <Link className="lime-btn" to="/contact">Let’s Talk ↗</Link>
-            {PROFILE.resume && (
-              <a className="hs-ghost" href={PROFILE.resume} download>
+            {resume && (
+              <ResumeLink resume={resume} className="hs-ghost">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
                 Download Resume
-              </a>
+              </ResumeLink>
             )}
           </div>
         </div>

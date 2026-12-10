@@ -8,6 +8,7 @@ const NAV = [
   { to: "/home", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
+  { to: "/resume", label: "Resume" },
 ];
 
 export default function Layout() {

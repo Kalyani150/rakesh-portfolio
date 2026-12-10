@@ -5,6 +5,7 @@ import Projects from "./pages/Projects.jsx";
 import HomeEditor from "./pages/HomeEditor.jsx";
 import AboutEditor from "./pages/AboutEditor.jsx";
 import ServicesEditor from "./pages/ServicesEditor.jsx";
+import ResumeEditor from "./pages/ResumeEditor.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="home" element={<HomeEditor />} />
           <Route path="about" element={<AboutEditor />} />
           <Route path="services" element={<ServicesEditor />} />
+          <Route path="resume" element={<ResumeEditor />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
