@@ -104,7 +104,7 @@ export default function HomeStory({ projects = [] }) {
       {/* journey */}
       <section className="hs-journey">
         <div className="hs-rise">
-          <span className="hs-eyebrow">My journey</span>
+          <span className="hs-eyebrow">My design journey</span>
           <h2>A short story<br />of my design<br />journey.</h2>
         </div>
         <div className="hs-years">

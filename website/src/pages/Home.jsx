@@ -257,7 +257,7 @@ export default function Home() {
 
       {/* 5 · services */}
       <section className="services">
-        <span className="side-label"><i /> My areas of focus</span>
+        <span className="side-label"><i /> Areas of focus</span>
         <Words as="p" className="reveal big-p">
           From business websites to SaaS dashboards, these are the kinds of interfaces I design.
         </Words>
@@ -282,7 +282,7 @@ export default function Home() {
           <span className="mw-blob b" aria-hidden="true" />
           <div className="mw-head">
             <div className="mw-left">
-              <span className="mw-pill"><i aria-hidden="true"><b /><b /><b /><b /></i>My work</span>
+              <span className="mw-pill"><i aria-hidden="true"><b /><b /><b /><b /></i>Selected works</span>
               <h2 className="mw-title">Simple, useful and <em>intuitive experiences.</em></h2>
             </div>
             <div className="mw-right">
