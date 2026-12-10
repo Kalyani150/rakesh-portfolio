@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
-const SECONDS_PER_SHOT = 5; // auto-scroll pace: one screen every 5 seconds
+const SECONDS_PER_SHOT = 3.5; // auto-scroll pace: one (small) screen every 3.5 seconds
 
 export default function ProjectStrip({ projects }) {
   const strip = useRef(null);
@@ -49,6 +49,21 @@ export default function ProjectStrip({ projects }) {
   };
   const pause = (on) => () => { motion.current.paused = on; };
 
+  // the enlarged card leans toward the cursor in 3D
+  const tilt = (e) => {
+    const card = e.currentTarget.querySelector(".ps-card");
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.setProperty("--ry", `${x * 16}deg`);
+    card.style.setProperty("--rx", `${-y * 16}deg`);
+  };
+  const untilt = (e) => {
+    const card = e.currentTarget.querySelector(".ps-card");
+    card.style.setProperty("--ry", "0deg");
+    card.style.setProperty("--rx", "0deg");
+  };
+
   return (
     <>
       <div
@@ -69,9 +84,15 @@ export default function ProjectStrip({ projects }) {
                 state={{ project: p }}
                 aria-hidden={copy === 1 || undefined}
                 tabIndex={copy === 1 ? -1 : undefined}
+                onPointerMove={tilt}
+                onPointerLeave={untilt}
               >
-                <img src={p.imageUrl} alt={copy === 0 ? p.title : ""} loading="lazy" />
-                <span className="ps-shot-name">{p.title}</span>
+                <span className="ps-bob">
+                  <span className="ps-card">
+                    <img src={p.imageUrl} alt={copy === 0 ? p.title : ""} loading="lazy" />
+                    <span className="ps-shot-name">{p.title}</span>
+                  </span>
+                </span>
               </Link>
             ))
           )}

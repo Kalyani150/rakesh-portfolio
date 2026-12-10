@@ -1858,15 +1858,37 @@ a.float-item:hover .float-name { opacity: 1; }
 .mw-eyebrow::after { content: ""; width: 56px; height: 1px; background: currentColor; opacity: .6; }
 .mywork .mw-title { margin: 0; font-size: clamp(28px, 3.6vw, 56px); font-weight: 700; line-height: 1.05; max-width: 13em; }
 .mw-sub { margin: 0; max-width: 24em; justify-self: end; color: rgba(0,0,0,.6); font-size: clamp(14px, 1.1vw, 17px); line-height: 1.45; }
-.ps-strip { position: relative; min-width: 0; max-width: 1240px; margin: 0 auto; overflow: hidden; padding: 40px 0 50px; }
-.ps-track { display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; will-change: transform; }
-.ps-shot { position: relative; flex: none; width: clamp(220px, 20vw, 320px); aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #15151a; box-shadow: 0 20px 40px -18px rgba(0,0,0,.35); transition: transform .4s ease, box-shadow .4s ease, opacity .4s ease, filter .4s ease; }
-.ps-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
-.ps-track .ps-shot:hover, .ps-track .ps-shot:focus-visible { opacity: 1; filter: none; transform: translateY(-10px) scale(1.06); box-shadow: 0 34px 60px -18px rgba(185,27,76,.55); outline: 3px solid #ff6620; outline-offset: 3px; z-index: 2; }
-.ps-shot:hover img { transform: scale(1.04); }
-.ps-shot-name { position: absolute; inset: auto 0 0; padding: 28px 16px 12px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: #fff; font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+/* small, scattered screens that float; the one under the cursor grows big, straightens,
+   leans toward the cursor and nudges its neighbours aside */
+.ps-strip { position: relative; min-width: 0; max-width: 1240px; margin: 0 auto; overflow: hidden; padding: 110px 0 120px; }
+.ps-track { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 30px); width: max-content; will-change: transform; }
+.ps-shot { --y: 0px; --dx: 0px; position: relative; flex: none; display: block; width: clamp(130px, 12vw, 190px); aspect-ratio: 16 / 10; z-index: 1;
+  rotate: var(--r, 0deg); translate: var(--dx) var(--y); scale: 1;
+  transition: rotate .5s cubic-bezier(.34,1.56,.64,1), translate .5s cubic-bezier(.34,1.56,.64,1), scale .5s cubic-bezier(.34,1.56,.64,1); }
+.ps-shot:nth-child(4n+1) { --r: -5deg; --y: -16px; }
+.ps-shot:nth-child(4n+2) { --r: 4deg; --y: 14px; }
+.ps-shot:nth-child(4n+3) { --r: -2deg; --y: -6px; }
+.ps-shot:nth-child(4n+4) { --r: 6deg; --y: 18px; }
+.ps-bob { display: block; width: 100%; height: 100%; animation: ps-bob 4s ease-in-out infinite; }
+.ps-shot:nth-child(3n+2) .ps-bob { animation-duration: 4.8s; animation-delay: -1.2s; }
+.ps-shot:nth-child(3n+3) .ps-bob { animation-duration: 3.6s; animation-delay: -2.4s; }
+@keyframes ps-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.ps-card { --rx: 0deg; --ry: 0deg; position: relative; display: block; width: 100%; height: 100%; border-radius: 12px; overflow: hidden; background: #15151a;
+  box-shadow: 0 16px 30px -16px rgba(0,0,0,.4); outline: 3px solid transparent; outline-offset: 3px;
+  transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out, box-shadow .4s ease, outline-color .4s ease; }
+.ps-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s ease; }
+/* hover / focus: grow big */
+.ps-track .ps-shot:hover, .ps-track .ps-shot:focus-visible { z-index: 3; rotate: 0deg; --y: -8px; scale: 1.9; outline: none; }
+.ps-shot:hover .ps-bob, .ps-shot:focus-visible .ps-bob { animation-play-state: paused; }
+.ps-shot:hover .ps-card, .ps-shot:focus-visible .ps-card { box-shadow: 0 30px 50px -18px rgba(185,27,76,.55); outline-color: #ff6620; }
+.ps-shot:hover img { transform: scale(1.05); }
+/* neighbours step aside and turn a little */
+.ps-shot:hover + .ps-shot, .ps-shot:focus-visible + .ps-shot { --dx: 46px; rotate: 9deg; }
+.ps-shot:has(+ .ps-shot:hover), .ps-shot:has(+ .ps-shot:focus-visible) { --dx: -46px; rotate: -9deg; }
+.ps-shot-name { position: absolute; inset: auto 0 0; padding: 18px 10px 7px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: #fff; font-size: 8px; font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
 .ps-shot:hover .ps-shot-name, .ps-shot:focus-visible .ps-shot-name { opacity: 1; transform: none; }
-/* left / right arrows under the strip */
+@media (prefers-reduced-motion: reduce) { .ps-bob { animation: none; } }
+
 .ps-arrows { display: flex; justify-content: center; gap: 14px; margin-top: 4px; }
 .ps-arrow { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid #000; background: #fff; color: #000; cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s; }
 .ps-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
