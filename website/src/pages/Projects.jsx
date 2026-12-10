@@ -121,8 +121,9 @@ export default function Projects() {
           <h2>Like what you see?</h2>
           <p>I’m open to full-time UI/UX roles in Hyderabad or remote.</p>
           <div className="pjs-cta-btns">
-            {PROFILE.resume && <a className="pjs-btn lime" href={PROFILE.resume} download>Download resume</a>}
-            <Link className="pjs-btn dark" to="/contact">Contact me</Link>
+            {PROFILE.resume
+              ? <a className="pjs-btn lime" href={PROFILE.resume} download>Download resume</a>
+              : <Link className="pjs-btn dark" to="/contact">Contact me</Link>}
           </div>
         </div>
       </section>

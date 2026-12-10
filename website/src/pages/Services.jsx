@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { Loader, Logo } from "../components/AzChrome.jsx";
+import { PROFILE } from "../content";
 import { playLoaderStar } from "../components/LoaderStar.jsx";
 import { ServicesBottom, ServicesTop } from "../components/ServiceSections.jsx";
 
@@ -94,7 +95,9 @@ export default function Services() {
               <Link key={to} to={to} className={to === "/services" ? "on" : ""}>{t}</Link>
             ))}
           </nav>
-          <Link className="az-pill" to="/contact">Contact me</Link>
+          {PROFILE.resume
+            ? <a className="az-pill" href={PROFILE.resume} download>Download resume</a>
+            : <Link className="az-pill" to="/contact">Contact me</Link>}
           <button className="az-burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
             <i /><i /><i />
           </button>

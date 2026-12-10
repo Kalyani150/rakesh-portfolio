@@ -6,7 +6,8 @@ export const PROFILE = {
   location: "Hyderabad, Telangana, India",
   email: "rakeshparvathneni26@gmail.com",
   phone: "+91 96406 57114",
-  // Put the resume PDF in website/public (e.g. resume.pdf) and set this to "/resume.pdf" to show the Download Resume button.
+  // Put the resume PDF in website/public as resume.pdf and set this to "/resume.pdf": the nav and Projects
+  // "Contact me" buttons then become "Download resume" (and Home shows its Download Resume button).
   resume: "",
   socials: [
     // The footer icons link to these; an icon with no entry here is not shown. The label must match the icon name.

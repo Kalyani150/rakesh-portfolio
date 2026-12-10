@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { LoaderStar } from "./LoaderStar.jsx";
+import { PROFILE } from "../content";
 
 const NAV = [
   ["Home", "/"],
@@ -27,7 +28,7 @@ export function Logo() {
   );
 }
 
-// Fixed nav: logo + links + "Contact me"; after the hero the links fade and a round menu button appears.
+// Fixed nav: logo + links + "Download resume" (or "Contact me" until a resume is set in content.js); after the hero the links fade and a round menu button appears.
 export function AzNav({ current = "/" }) {
   const [menu, setMenu] = useState(false);
   return (
@@ -40,7 +41,9 @@ export function AzNav({ current = "/" }) {
               <Link key={to} to={to} className={to === current ? "on" : ""}>{t}</Link>
             ))}
           </nav>
-          <Link className="az-pill" to="/contact">Contact me</Link>
+          {PROFILE.resume
+            ? <a className="az-pill" href={PROFILE.resume} download>Download resume</a>
+            : <Link className="az-pill" to="/contact">Contact me</Link>}
           <button className="az-burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
             <i /><i /><i />
           </button>
