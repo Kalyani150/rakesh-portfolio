@@ -6,12 +6,16 @@ import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Project from "./pages/Project.jsx";
 import Projects from "./pages/Projects.jsx";
+import BackToTop from "./components/BackToTop.jsx";
 
+// Every link click starts at the top of the page, including a link to the page you are already on
+// (e.g. "About" in the footer while on About): each click gets a new location key.
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
   useEffect(() => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, key]);
   return null;
 }
 
@@ -36,6 +40,7 @@ export default function App() {
           }
         />
       </Routes>
+      <BackToTop />
     </>
   );
 }

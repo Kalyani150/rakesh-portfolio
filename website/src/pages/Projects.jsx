@@ -43,6 +43,7 @@ export default function Projects() {
   useLayoutEffect(() => {
     if (reduceMotion) return;
     const lenis = new Lenis({ lerp: 0.1 });
+    window.__lenis = lenis; // used by the back-to-top button
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
@@ -56,6 +57,7 @@ export default function Projects() {
     return () => {
       ctx.revert();
       gsap.ticker.remove(tick);
+      if (window.__lenis === lenis) window.__lenis = null;
       lenis.destroy();
     };
   }, []);

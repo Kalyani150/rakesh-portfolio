@@ -71,6 +71,7 @@ export default function Home() {
 
     // Lenis smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync.
     const lenis = new Lenis({ lerp: 0.1 });
+    window.__lenis = lenis; // used by the back-to-top button
     lenis.stop(); // locked while the loader plays, like the reference
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t) => lenis.raf(t * 1000);
@@ -200,6 +201,7 @@ export default function Home() {
     return () => {
       ctx.revert();
       gsap.ticker.remove(tick);
+      if (window.__lenis === lenis) window.__lenis = null;
       lenis.destroy();
     };
   }, []);

@@ -1061,7 +1061,7 @@ body { font-size: 15px; }
 .az-pixel canvas { display: block; }
 .hero-tag { position: absolute; left: clamp(18px, 8vw, 150px); bottom: 8vh; color: #fff; max-width: 30em; }
 .hero-tag p { margin: 0; font-family: "Archivo", sans-serif; font-stretch: 112%; font-weight: 600; font-size: clamp(18px, 1.9vw, 30px); line-height: 1.12; }
-.hero-tag .tag-2 { font-style: italic; font-weight: 500; opacity: .92; }
+.hero-tag .tag-2 { font-style: normal; font-weight: 500; opacity: .92; }
 
 .corr { position: absolute; inset: 0; z-index: 0; will-change: transform; }
 .corr i { position: absolute; inset: 0; display: block; }
@@ -2242,3 +2242,20 @@ a.float-item:hover .float-name { opacity: 1; }
 /* journey: every year pill the same height, centred on the timeline (line sits at 17px = half of 34px) */
 .hs-year { align-content: start; }
 .hs-year-pill { display: inline-flex; align-items: center; height: 34px; padding: 0 18px; line-height: 1; }
+/* about hero: the turning badge from Home replaces the plain lime circle */
+.ab2-open .ab2-badge { position: relative; right: auto; top: auto; width: clamp(110px, 12vw, 180px); }
+.ab2-open .ab2-badge span { font-size: clamp(16px, 1.8vw, 26px); color: #fff; }
+/* back-to-top button (every page) */
+.to-top { position: fixed; right: clamp(16px, 2.5vw, 32px); bottom: clamp(16px, 2.5vw, 32px); z-index: 900; width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #b91b4c; color: #fff; cursor: pointer; box-shadow: 0 10px 24px -8px rgba(185,27,76,.6); opacity: 0; visibility: hidden; translate: 0 14px; transition: opacity .3s, translate .3s, visibility .3s, background-color .25s; }
+.to-top.show { opacity: 1; visibility: visible; translate: 0 0; }
+.to-top:hover { background: #8e1239; }
+.to-top:focus-visible { outline: 2px solid #bdff00; outline-offset: 3px; }
+.to-top svg { width: 22px; height: 22px; }
+@media (max-width: 600px) { .to-top { width: 44px; height: 44px; } .to-top svg { width: 19px; height: 19px; } }
+
+/* one font on every page and section: Inter Tight (headings, text, buttons, labels, footer) */
+:root { --display: "Inter Tight", system-ui, sans-serif; }
+body, body *:not(svg):not(path) { font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; font-stretch: normal; }
+/* about › my story: line illustration in the left card, shown whole on white (multiply hides the image's off-white) */
+.ab2-photo.has-img { aspect-ratio: 16 / 10; max-height: none; background: #fff; border: 1.5px solid #ece9e2; padding: 4%; }
+.ab2-photo.has-img img { object-fit: contain; filter: brightness(1.06) contrast(1.12); }

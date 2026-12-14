@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { scrollUp } from "./BackToTop.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROFILE } from "../content";
@@ -57,6 +58,14 @@ const SOCIALS = [
 // orange column headings underneath, thin rule and a small legal row at the bottom.
 export default function AzFooter() {
   const root = useRef(null);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // footer page links: the page visibly scrolls up first, then the chosen page opens (same page: just the scroll)
+  const go = (e, to) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let new-tab clicks through
+    e.preventDefault();
+    scrollUp(() => { if (to !== pathname) navigate(to); });
+  };
 
   useLayoutEffect(() => {
     if (reduceMotion) return;
@@ -105,7 +114,7 @@ export default function AzFooter() {
         </div>
         <nav className="rf-links rf-anim" aria-label="Footer">
           {LINKS.map(([t, to]) => (
-            <Link key={to} to={to}>{t}</Link>
+            <Link key={to} to={to} onClick={(e) => go(e, to)}>{t}</Link>
           ))}
         </nav>
       </div>

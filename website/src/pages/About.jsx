@@ -36,6 +36,7 @@ export default function About() {
   useLayoutEffect(() => {
     if (reduceMotion) return;
     const lenis = new Lenis({ lerp: 0.1 });
+    window.__lenis = lenis; // used by the back-to-top button
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
@@ -74,6 +75,7 @@ export default function About() {
     return () => {
       ctx.revert();
       gsap.ticker.remove(tick);
+      if (window.__lenis === lenis) window.__lenis = null;
       lenis.destroy();
     };
   }, []);
@@ -99,9 +101,17 @@ export default function About() {
               flows that are simple and easy to use.
             </p>
           </div>
+          {/* turning badge, same as the one beside Areas of focus on Home */}
           <div className="ab2-open" aria-hidden="true">
-            <span className="ab2-dot" />
-            <small>Open to work</small>
+            <div className="orb-badge ab2-badge">
+              <svg viewBox="0 0 150 150">
+                <defs>
+                  <path id="ab2-ring" d="M75,75 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0" />
+                </defs>
+                <text><textPath href="#ab2-ring" textLength="342">UI/UX DESIGNER • HYDERABAD • OPEN TO WORK •</textPath></text>
+              </svg>
+              <span>✦</span>
+            </div>
           </div>
         </div>
       </section>
@@ -150,7 +160,7 @@ export default function About() {
       <section className="ab2-story">
         <span className="ab2-label">My story</span>
         <div className="ab2-story-grid">
-          <div className="ab2-photo ab2-rise">
+          <div className={"ab2-photo ab2-rise" + (STORY.photo ? " has-img" : "")}>
             {STORY.photo ? <img src={STORY.photo} alt={PROFILE.name} /> : <span>{first}</span>}
           </div>
           <div className="ab2-story-copy ab2-rise">

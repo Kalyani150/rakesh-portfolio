@@ -260,7 +260,7 @@ export function PixelTitle({ lines, instant = false }) {
 
     const build = async () => {
       try {
-        await document.fonts.load('650 100px "Archivo"');
+        await document.fonts.load('700 100px "Inter Tight"');
       } catch {
         /* fall back to the default font */
       }
@@ -280,7 +280,7 @@ export function PixelTitle({ lines, instant = false }) {
       octx.clearRect(0, 0, W, H);
       octx.fillStyle = "#fff";
       octx.textBaseline = "alphabetic";
-      octx.font = `650 ${fs}px "Archivo", "Inter Tight", sans-serif`;
+      octx.font = `700 ${fs}px "Inter Tight", sans-serif`;
       lines.forEach((ln, i) => octx.fillText(ln, i === 0 ? 0 : fs * 0.55, fs * 0.92 + i * fs * 0.98));
       // find tiles that contain ink
       const data = octx.getImageData(0, 0, off.width, off.height).data;

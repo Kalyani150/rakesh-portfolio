@@ -80,7 +80,7 @@ export const LEARNING = ["Prototyping in Figma", "UX research basics"];
 // between the two paragraphs. Put a photo in website/public and set photo to e.g. "/rakesh.jpg".
 export const STORY = {
   reason: "",
-  photo: "",
+  photo: "/rakesh-illustration-color.jpg",
 };
 
 export const PRINCIPLES = [
