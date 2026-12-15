@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useResume, ResumeLink } from "../services/resume.jsx";
+import { PROFILE } from "../content";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,7 +96,7 @@ export default function HomeStory() {
           <div className="hs-years-line" aria-hidden="true"><i /></div>
           {JOURNEY.map(([year, title, text], i) => (
             <div key={year} className={"hs-year" + (i === JOURNEY.length - 1 ? " now" : "")}>
-              <span className="hs-year-pill">{year}</span>
+              <span className="hs-year-pill">{year}{i === JOURNEY.length - 1 && " – Present"}</span>
               <p><b className="hs-year-title">{title}</b>{text}</p>
             </div>
           ))}
@@ -110,14 +111,15 @@ export default function HomeStory() {
           <h2>Have a project or<br />opportunity in mind?</h2>
           <p>I’m open to connecting with teams, exploring new opportunities and working on meaningful digital experiences.</p>
           <div className="hs-cta-btns">
-            <Link className="lime-btn" to="/contact">Let’s Talk</Link>
+            <Link className="lime-btn" to="/contact">Let’s talk</Link>
             {resume && (
               <ResumeLink resume={resume} className="hs-ghost">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-                Download Resume
+                Download resume
               </ResumeLink>
             )}
           </div>
+          <a className="hs-mail" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
         </div>
         <div className="hs-laptop hs-rise" aria-hidden="true">
           <div className="hs-screen">

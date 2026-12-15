@@ -7,7 +7,7 @@ import AzFooter from "../components/AzFooter.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
 import { listProjects } from "../services/projects";
 import { firebaseReady } from "../firebase";
-import { FALLBACK_PROJECTS } from "../content";
+import { FALLBACK_PROJECTS, hasCaseStudy, sized } from "../content";
 import { useResume, ResumeLink } from "../services/resume.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -141,12 +141,12 @@ export default function Projects() {
 function Thumb({ p, className }) {
   return (
     <span className={className} style={{ background: p.tone || "#1c1c20" }}>
-      {p.imageUrl && <img src={p.imageUrl} alt="" loading="lazy" />}
+      {p.imageUrl && <img src={sized(p.imageUrl, 1200)} alt="" loading="lazy" />}
     </span>
   );
 }
 
-// Big two-column card for a case study: image, tag + kind chips, title, blurb, "Read case study".
+// Big two-column card for a case study: image, tag + kind chips, title, blurb, link.
 function CaseCard({ p }) {
   const accent = p.accent || "#bdff00";
   return (
@@ -159,7 +159,7 @@ function CaseCard({ p }) {
         </span>
         <span className="pjs-case-title">{p.title}</span>
         {(p.blurb || p.description) && <span className="pjs-case-text">{p.blurb || p.description}</span>}
-        <span className="pjs-read">Read case study <i aria-hidden="true">→</i></span>
+        <span className="pjs-read">{hasCaseStudy(p) ? "Read case study" : "View project"} <i aria-hidden="true">→</i></span>
       </span>
     </Link>
   );

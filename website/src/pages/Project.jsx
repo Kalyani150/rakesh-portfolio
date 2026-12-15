@@ -4,7 +4,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { db, firebaseReady } from "../firebase";
 import AzFooter from "../components/AzFooter.jsx";
 import { AzNav } from "../components/AzChrome.jsx";
-import { FALLBACK_PROJECTS, applyProjectFixes } from "../content";
+import { FALLBACK_PROJECTS, applyProjectFixes, hasCaseStudy, sized } from "../content";
 
 const splitParas = (t) => String(t || "").split(/\n+/).filter(Boolean);
 const paras = (b) => (b && Array.isArray(b.paragraphs) ? b.paragraphs.filter(Boolean) : []);
@@ -49,11 +49,13 @@ export default function Project() {
   }, [id, state]);
 
   const gallery = project && Array.isArray(project.images) ? project.images.filter(Boolean) : [];
+  const about = project ? splitParas(project.longDescription || project.details || project.description || project.blurb) : [];
   const facts = project
     ? [
         ["Category", project.category],
         ["Client", project.client],
         ["Role", project.role],
+        ["Type", project.kind],
         ["Platform", project.platform],
         ["Scope", project.scope],
         ["Year", project.year],
@@ -78,11 +80,12 @@ export default function Project() {
                 ))}
               </dl>
             )}
-            {project.imageUrl && <img className="pj-cover" src={project.imageUrl} alt={project.title} />}
-            {(splitParas(project.longDescription || project.details || project.description).length > 0 || project.link) && (
+            {project.imageUrl && <img className="pj-cover" src={sized(project.imageUrl, 1920)} alt={`${project.title} cover design`} />}
+            {(about.length > 0 || project.link) && (
               <div className="pj-body">
                 <h2>About this project</h2>
-                {splitParas(project.longDescription || project.details || project.description).map((t, i) => <p key={i}>{t}</p>)}
+                {about.map((t, i) => <p key={i}>{t}</p>)}
+                {!hasCaseStudy(project) && <p className="pj-soon">Full case study coming soon.</p>}
                 {project.link && (
                   <a className="lime-btn" href={project.link} target="_blank" rel="noreferrer">Visit live project ↗</a>
                 )}
@@ -157,7 +160,7 @@ export default function Project() {
             {project.footerTitle && <p className="pj-closing">{project.footerTitle}</p>}
             {gallery.length > 0 && (
               <div className="pj-gallery">
-                {gallery.map((src, i) => <img key={i} src={src} alt={`${project.title} ${i + 1}`} loading="lazy" />)}
+                {gallery.map((src, i) => <img key={i} src={sized(src, 1920)} alt={`${project.title} design screenshot ${i + 1}`} loading="lazy" />)}
               </div>
             )}
           </>

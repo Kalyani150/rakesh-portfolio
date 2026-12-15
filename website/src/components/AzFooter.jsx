@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { scrollUp } from "./BackToTop.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -59,12 +59,13 @@ const SOCIALS = [
 export default function AzFooter() {
   const root = useRef(null);
   const { pathname } = useLocation();
-  const navigate = useNavigate();
-  // footer page links: the page visibly scrolls up first, then the chosen page opens (same page: just the scroll)
+  // footer page links open the chosen page straight away, at its top (App.jsx ScrollToTop);
+  // only a link to the page you are already on scrolls smoothly up instead
   const go = (e, to) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let new-tab clicks through
+    if (to !== pathname) return;
     e.preventDefault();
-    scrollUp(() => { if (to !== pathname) navigate(to); });
+    scrollUp();
   };
 
   useLayoutEffect(() => {
@@ -110,7 +111,7 @@ export default function AzFooter() {
         </div>
         <div className="rf-col rf-tel rf-anim">
           <span className="rf-h">Phone</span>
-          <p>{PROFILE.phone}</p>
+          <p><a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`}>{PROFILE.phone}</a></p>
         </div>
         <nav className="rf-links rf-anim" aria-label="Footer">
           {LINKS.map(([t, to]) => (

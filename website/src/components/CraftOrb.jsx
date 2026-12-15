@@ -249,7 +249,7 @@ export default function CraftOrb({ projects }) {
       </div>
 
       <p className="orb-year">
-        <small>Since</small>
+        <small>At KBK since</small>
         <b>2025</b>
       </p>
 

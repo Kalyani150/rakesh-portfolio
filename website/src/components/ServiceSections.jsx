@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { firebaseReady } from "../firebase";
 import { listProjects } from "../services/projects";
-import { FALLBACK_PROJECTS, PROFILE } from "../content";
+import { FALLBACK_PROJECTS, PROFILE, sized } from "../content";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,7 +131,7 @@ const CAPABILITIES = [
 ];
 
 const WHY = [
-  ["star", "1.5", "years of experience"],
+  ["star", "1–2", "years of experience"],
   ["users", "10+", "websites designed"],
   ["layers", "20+", "landing pages designed"],
 ];
@@ -191,7 +191,7 @@ function SelectedWork() {
                 <span className="sx-project-text">{p.description}</span>
               </span>
               <span className="sx-project-img">
-                {p.imageUrl ? <img src={p.imageUrl} alt="" loading="lazy" /> : <i>{(p.title || "?").charAt(0)}</i>}
+                {p.imageUrl ? <img src={sized(p.imageUrl, 1200)} alt="" loading="lazy" /> : <i>{(p.title || "?").charAt(0)}</i>}
               </span>
             </Link>
           </div>

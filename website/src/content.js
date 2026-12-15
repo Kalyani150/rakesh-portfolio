@@ -62,7 +62,7 @@ export const SKILLS = [
   "Developer handoff",
 ];
 
-// Tools shown on the About page: name, what it is used for, badge colour.
+// Tools shown on the About page: name, what it is used for, tile colour (only used when ToolIcon.jsx has no logo for the tool).
 export const TOOLS = [
   ["Figma", "UI design, components, handoff", "#a259ff"],
   ["Photoshop", "Image editing, banners", "#31a8ff"],
@@ -105,6 +105,7 @@ export const FALLBACK_PROJECTS = [
 // Corrections laid over the project records from Firestore, keyed by document id.
 // Anything set here wins over what the admin panel saved, so once a fix has been made
 // in the admin panel too, its line can be deleted.
+//   dropHighlights: /…/ → leaves out "Highlights" lines that match (e.g. a result that is not confirmed yet)
 //   hidden: true      → not shown anywhere on the site
 //   hideCover: true   → the cover image is not shown (it is not a screen of the work)
 //   group             → "case" (Case studies) or "more" (More work) on the Projects page
@@ -133,6 +134,7 @@ export const PROJECT_FIXES = {
     title: "Online DB Extractor",
     description: "SaaS website, user dashboard and admin panel for an email extraction tool.",
     group: "more", tag: "SaaS product", tone: "#131040",
+    dropHighlights: /45%/, // unconfirmed result; delete this line once the number can be backed up
     blurb: "Marketing site, user dashboard and admin panel for an email extraction tool.",
   },
   dLOY7rIQEzhez30wDLg9: { title: "SNL (Sudelettra Nigeria)", group: "more", tag: "Corporate website", tone: "#b0161c", blurb: "A 20+ page website for an oil and gas engineering company." },
@@ -144,6 +146,12 @@ export const PROJECT_FIXES = {
   SBQaieX6KCqIcFCN5IYB: { hidden: true }, // test entry
 };
 
+// A project has a case study once its write-up has been filled in from the admin panel.
+export const hasCaseStudy = (p) => Boolean(p.longDescription || p.details);
+
+// Asks Cloudinary for a lighter copy of an image (modern format, no wider than needed).
+export const sized = (url, w) => String(url || "").replace(/(res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d)/, `$1f_auto,q_auto,c_limit,w_${w}/`);
+
 export function applyProjectFixes(rows) {
   const seen = new Set();
   return rows
@@ -151,6 +159,8 @@ export function applyProjectFixes(rows) {
       const fix = PROJECT_FIXES[p.id] || {};
       const out = { ...p, ...fix };
       if (fix.hideCover) out.imageUrl = "";
+      if (fix.dropHighlights && Array.isArray(p.achievements)) out.achievements = p.achievements.filter((a) => !fix.dropHighlights.test(a));
+      delete out.dropHighlights; // project records are passed between pages, which only allows plain data
       return out;
     })
     .filter((p) => {

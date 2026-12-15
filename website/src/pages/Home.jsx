@@ -272,7 +272,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <Link className="lime-btn svc-cta" to="/projects">See my work</Link>
+        <Link className="lime-btn svc-cta" to="/projects">View my work</Link>
         <CraftOrb projects={projects} />
       </section>
 
@@ -289,10 +289,10 @@ export default function Home() {
             </div>
             <div className="mw-right">
               <p className="mw-sub">Designs that help users get things done, whether it’s a website, a product or a dashboard.</p>
-              <Link className="mw-all" to="/projects">View All Projects <span aria-hidden="true">→</span></Link>
+              <Link className="mw-all" to="/projects">View all projects <span aria-hidden="true">→</span></Link>
             </div>
           </div>
-          <p className="mw-hint">Grab a screen and throw it around. Click one to open it.</p>
+          <p className="mw-hint">Grab a screen and throw it around. Open one to see the project.</p>
           <ProjectStrip projects={withImg} />
         </div>
       </section>
